@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPJS Referral Map — Bali</title>
+<meta name="description" content="Working out which hospital your BPJS referral can actually reach in Bali, and what to do when it can't.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏥</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <!-- ─────────── rail ─────────── -->
+  <aside class="rail">
+    <div class="rail-head">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <strong>BPJS Referral Map</strong>
+        <span>Bali · unofficial</span>
+      </div>
+    </div>
+
+    <nav aria-label="Sections">
+      <ol class="toc" role="list">
+        <li><a href="#decide" class="active" aria-current="true">Work out your path</a></li>
+        <li><a href="#calc">Is my referral still alive?</a></li>
+        <li><a href="#hospitals">Hospital lookup</a></li>
+        <li><a href="#papers">The two letters</a></li>
+        <li><a href="#myths">What people get wrong</a></li>
+        <li><a href="#changes">What changed in 2026</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <button class="theme" id="theme" type="button">
+      <span data-when="light">Dark</span><span data-when="dark">Light</span>
+    </button>
+  </aside>
+
+  <!-- ─────────── main ─────────── -->
+  <main id="main">
+
+    <noscript>
+      <p class="disclaim" style="margin-bottom:2rem">
+        This page needs JavaScript — the hospital table and the decision guide are both built in
+        the browser. Without it, go straight to the source: call <strong>BPJS 165</strong>, or check
+        <a href="https://faskes.bpjs-kesehatan.go.id">faskes.bpjs-kesehatan.go.id</a> for whether a
+        hospital takes BPJS.
+      </p>
+    </noscript>
+
+    <header class="lede-block">
+      <p class="kicker">Fasilitas Kesehatan · Rujukan · Bali</p>
+      <h1>Which hospital can your <span class="ink-accent">referral</span> actually reach?</h1>
+      <p class="lede">
+        Indonesia has two different numbering systems that both get called “level,” a referral ladder
+        the government has announced it will abolish but which is still the live rule in every clinic,
+        and a dropdown at your Faskes that quietly filters hospitals out without telling anyone why.
+        This is a map of that logic.
+      </p>
+      <p class="disclaim">
+        Unofficial reference, built from public sources. Verify anything that matters with
+        <strong>BPJS 165</strong> or your hospital’s BPJS desk.
+      </p>
+    </header>
+
+    <!-- decision engine -->
+    <section id="decide" class="band">
+      <div class="band-head">
+        <span class="num">01</span>
+        <h2>Work out your path</h2>
+      </div>
+      <p class="band-note">Five questions at most. Answers stay in your browser.</p>
+
+      <div class="engine" id="engine">
+        <div class="crumbs" id="crumbs" hidden></div>
+        <div id="stage" class="stage"></div>
+      </div>
+    </section>
+
+    <!-- calculator -->
+    <section id="calc" class="band">
+      <div class="band-head">
+        <span class="num">02</span>
+        <h2>Is my referral still alive?</h2>
+      </div>
+      <p class="band-note">
+        An FKTP referral runs <strong>90 days</strong> from its issue date — the issue date counts as day 1.
+        Inside that window you do not go back to your Faskes, but the referral itself only covers the
+        <strong>first</strong> visit to that clinic; later visits run on a Surat Kontrol. Find the issue
+        date in Mobile JKN.
+      </p>
+
+      <div class="calc">
+        <label for="issued">Referral issued on</label>
+        <input type="date" id="issued" min="2020-01-01" max="2030-12-31">
+        <output id="calcout" class="calcout" for="issued"></output>
+      </div>
+    </section>
+
+    <!-- hospitals -->
+    <section id="hospitals" class="band">
+      <div class="band-head">
+        <span class="num">03</span>
+        <h2>Hospital lookup</h2>
+      </div>
+      <p class="band-note">
+        Legacy Kemenkes class, and the referral tier it implies under the ladder that most FKTPs still
+        run. <strong>Kelas A and B sit at Tingkat 3</strong> — the step your Faskes often cannot reach directly.
+      </p>
+      <p class="band-note tight">
+        A high class means nothing if the hospital does not take BPJS. Every BPJS value here was checked
+        on <strong>26 July 2026 against BPJS's own Aplicares registry</strong>, which returned
+        <strong>70 contracted hospitals across Bali</strong>. Partnerships lapse and get renegotiated, so
+        re-check at <a href="https://faskes.bpjs-kesehatan.go.id">faskes.bpjs-kesehatan.go.id</a> before
+        you travel. This list covers the hospitals people ask about; it is not every facility in Bali.
+      </p>
+
+      <div class="filters">
+        <div class="field grow">
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="Siloam, Kasih Ibu, Ngoerah…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="area">Regency</label>
+          <select id="area"><option value="">All Bali</option></select>
+        </div>
+        <div class="field">
+          <label for="cls">Class</label>
+          <select id="cls">
+            <option value="">All</option>
+            <option value="A">A</option><option value="B">B</option>
+            <option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bp">BPJS</label>
+          <select id="bp">
+            <option value="">Any status</option>
+            <option value="yes">Takes referrals</option>
+            <option value="no">Not a partner</option>
+            <option value="emergency">Emergency only</option>
+            <option value="fktp">Tingkat 1 only</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="tablewrap">
+        <table class="htable">
+          <caption class="vh">Bali hospitals with Kemenkes class, BPJS referral tier, and BPJS partnership status verified 26 July 2026</caption>
+          <thead>
+            <tr><th>Hospital</th><th>Regency</th><th class="c">Class</th><th class="c">Tier</th><th class="c">BPJS</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="hbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- documents -->
+    <section id="papers" class="band">
+      <div class="band-head">
+        <span class="num">04</span>
+        <h2>The two letters</h2>
+      </div>
+      <p class="band-note">
+        These get confused constantly, and the confusion is expensive. One comes from your Faskes and is
+        subject to the dropdown. The other comes from the hospital and is not.
+      </p>
+
+      <div class="papers">
+        <article class="paper">
+          <h3>Surat Rujukan</h3>
+          <dl>
+            <dt>Issued by</dt><dd>Your FKTP (Faskes 1), through P-Care</dd>
+            <dt>Valid</dt><dd>90 days from issue, same diagnosis. Covers the first visit to that clinic; later visits need a Surat Kontrol.</dd>
+            <dt>Destination</dt><dd>Chosen from a filtered list — competency, distance, quota</dd>
+            <dt>Fails when</dt><dd>The hospital you want is not in that list</dd>
+          </dl>
+        </article>
+        <article class="paper hi">
+          <h3>Surat Kontrol <span class="tag">the one people miss</span></h3>
+          <dl>
+            <dt>Issued by</dt><dd>The specialist at the hospital, through VClaim</dd>
+            <dt>Valid</dt><dd>One visit, on the date printed on it. Since 1 Jun 2026 you cannot be served earlier. Reissued at each visit — but only while your FKTP referral is inside its 90 days.</dd>
+            <dt>Destination</dt><dd>Same hospital, same doctor, same diagnosis</dd>
+            <dt>Why it matters</dt><dd>It does not touch P-Care at all. Your Faskes’s dropdown is irrelevant to it.</dd>
+            <dt>What it cannot do</dt><dd>Revive an expired referral. Once the 90 days lapse, only your FKTP can issue a new one.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- myths -->
+    <section id="myths" class="band">
+      <div class="band-head">
+        <span class="num">05</span>
+        <h2>What people get wrong</h2>
+      </div>
+      <p class="band-note" id="myth-count"></p>
+      <ul class="myths" id="myth-list" role="list"></ul>
+    </section>
+
+    <!-- timeline -->
+    <section id="changes" class="band">
+      <div class="band-head">
+        <span class="num">06</span>
+        <h2>What changed in 2026</h2>
+      </div>
+      <p class="band-note">
+        Every rule on this page is mid-transition. Where practice and regulation disagree,
+        the counter in front of you usually wins.
+      </p>
+      <ol class="timeline" id="timeline" role="list"></ol>
+    </section>
+
+    <!-- sources -->
+    <section id="sources" class="band">
+      <div class="band-head">
+        <span class="num">07</span>
+        <h2>Sources</h2>
+      </div>
+      <ul class="srcs" role="list">
+        <li><span class="when">2026-06</span><span class="what"><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf">Permenkes No. 6 Tahun 2026 (PDF)</a> — abolition of hospital classes</span></li>
+        <li><span class="when">2025-11</span><span class="what"><a href="https://kemkes.go.id/id/pemerintah-siapkan-penghapusan-rujukan-berjenjang-pasien-jkn-akan-langsung-ke-rs-yang-paling-kompeten">Kemenkes — removal of tiered referral</a></span></li>
+        <li><span class="when">2025-11</span><span class="what"><a href="https://nasional.kompas.com/read/2025/11/14/06274581/bpjs-klaim-tak-ada-lagi-sistem-rujukan-berjenjang-pasien-bisa-dirujuk">Kompas — BPJS on direct referral to Tipe A</a></span></li>
+        <li><span class="when">2025-11</span><span class="what"><a href="https://money.kompas.com/read/2025/11/19/094437726/masa-berlaku-surat-rujukan-bpjs-kesehatan">Kompas — 90-day referral validity</a></span></li>
+        <li><span class="when">2024</span><span class="what"><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2024permenkes016.pdf">Permenkes 16/2024 — rujukan determinants</a> — Pasal 2, 4, 5, 9: competency, distance, capacity</span></li>
+        <li><span class="when">2026-07</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id/aplicares/">BPJS Aplicares registry</a> — source for every BPJS status in the table <em>queried 26 Jul</em></span></li>
+        <li><span class="when">2025-11</span><span class="what"><a href="https://money.kompas.com/read/2025/11/16/192502626/cara-perpanjang-rujukan-bpjs-syarat-dan-prosedurnya">Kompas — only the FKTP renews a referral; hospitals issue surat kontrol / resume medis</a></span></li>
+        <li><span class="when">2026-06</span><span class="what"><a href="https://www.detik.com/health/berita-detikhealth/d-8524076/">detikHealth — Surat Kontrol date rule, in force 1 Jun 2026</a></span></li>
+        <li><span class="when">2026-01</span><span class="what"><a href="https://health.detik.com/berita-detikhealth/d-7761234/">detikHealth — Menkes: competency-based referral needs the Perpres signed first</a></span></li>
+        <li><span class="when">2017-01</span><span class="what"><a href="https://lampung.antaranews.com/berita/293889/tiga-rs-swasta-di-bali-hentikan-kerja-sama-dengan-bpjs-kesehatan">ANTARA — three Bali private hospitals left BPJS on 31 Dec 2016</a></span></li>
+        <li><span class="when">2019-01</span><span class="what"><a href="https://www.kemhan.go.id/2019/01/22/bpjs-kesehatan-lakukan-solusi-dan-inovasi-melalui-sistem-digitalisasi-atau-rujukan-on-line.html">Rujukan online: mapping &amp; capacity mechanism</a></span></li>
+        <li><span class="when">2017-04</span><span class="what"><a href="https://bali.antaranews.com/berita/105527/bimc-siloam-nusa-dua-bidik-masyarakat-lokal">ANTARA Bali — BIMC Nusa Dua on BPJS for emergency cases only</a></span></li>
+        <li><span class="when">n.d.</span><span class="what"><a href="https://rsud.kapuaskab.go.id/?p=5384">HFIS / P-Care / VClaim in the referral chain</a></span></li>
+        <li><span class="when">n.d.</span><span class="what"><a href="https://www.eclinic.id/fasilitas-kesehatan-tingkat-pertama-fktp-pengertian-peran-dan-prosedur-rujukannya/">FKTP types and referral procedure</a></span></li>
+        <li><span class="when">2026-07</span><span class="what"><a href="https://bimcbali.com/">BIMC Hospital Bali — payment and insurance, BPJS not listed</a> <em>accessed</em></span></li>
+        <li><span class="when">2026-07</span><span class="what"><a href="https://id.wikipedia.org/wiki/Daftar_rumah_sakit_di_Bali">Hospital list and classes — Bali</a> <em>accessed</em></span></li>
+        <li><span class="when">2026-07</span><span class="what"><a href="https://sirs.kemkes.go.id">SIRS Kemenkes — official registered class</a> <em>live database</em></span></li>
+        <li><span class="when">2026-07</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id">BPJS faskes finder — current partnership status</a> <em>live database</em></span></li>
+      </ul>
+      <p class="disclaim last">
+        Not medical or legal advice. BPJS status for every hospital was queried from the Aplicares
+        registry on 26 July 2026 and can change without notice — re-check before you travel. Classes
+        reflect the legacy A/B/C/D system during the Permenkes 6/2026 transition (in force 12 Jun 2026,
+        transition to 12 Jun 2028). The competency-based referral reform is announced but
+        <strong>not yet in force</strong>; the tiered ladder is still the live rule.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
