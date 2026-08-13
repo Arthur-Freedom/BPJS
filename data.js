@@ -221,7 +221,8 @@ const NODES = {
     title: 'Book directly with the hospital.',
     lede: 'A Surat Kontrol is issued hospital-side through VClaim and is used instead of a fresh FKTP referral — for as long as your original referral is still inside its 90 days. The P-Care dropdown your Faskes uses is irrelevant to it.',
     steps: [
-      'Book directly with the hospital, or through Mobile JKN under Antrean FKRTL.',
+      'Take an online queue number in Mobile JKN under Antrean FKRTL. You can only do this once the letter is in your hand, and the poli must match your referral.',
+      'Check the estimated service time and live queue position in the app, then leave home accordingly — this is the part that saves you the morning wait.',
       'Go on the date printed on the letter. Bring the Surat Kontrol, your BPJS card and your KTP.',
       'Ask for a fresh Surat Kontrol at the end of each visit, so the chain never breaks.',
     ],
@@ -349,6 +350,6 @@ const MYTHS = [
 const TIMELINE = [
   { when: '30 Jun 2025', what: 'KRIS deadline missed', d: 'Kelas Rawat Inap Standar was meant to replace the Kelas 1/2/3 ward system — one standard, max 4 beds per room, 12 criteria. The June and December 2025 deadlines both passed without a new date. As of July 2026 premiums remain tiered and most hospitals still run class-based rooms.' },
   { when: 'Announced, not in force', what: 'Competency-based referral', d: 'Kemenkes targeted early 2026 to replace the A-B-C-D ladder with direct routing to whichever facility has the competency, via SatuSehat Rujukan. As of 26 July 2026 the enabling Perpres Jaminan Kesehatan is still unsigned — it was at Setneg as of 12 May 2026 — and BPJS confirms the tiered system is unchanged. Do not cite this at a counter. It is not yet law.' },
-  { when: '1 Jun 2026', what: 'Surat Kontrol date rule', d: 'Routine kontrol visits must happen on the date printed on the letter. Arriving early is refused. Arriving late may still be served but requires online registration at least the day before.' },
+  { when: '1 Jun 2026', what: 'Surat Kontrol date rule', d: 'Routine kontrol visits must happen on the date printed on the letter. Arriving early is refused; arriving late may still be served but requires online registration at least the day before. BPJS’s stated aim is queue management, not patient benefit — but paired with antrean online in Mobile JKN you get an estimated service time and live queue position, which is what ends the dawn-queue habit. The trade is flexibility for predictability, and it only pays off if you actually use the app.' },
   { when: '12 Jun 2026', what: 'Permenkes 6/2026 in force', d: 'Hospital classes A/B/C/D abolished, replaced by per-service-group ratings: paripurna, utama, madya, dasar. One hospital can be utama for cardiology and madya for oncology. Signed 4 June, promulgated 12 June; two-year transition to 12 Jun 2028, with Kelas D Pratama licensed before 12 Jun 2026 having until 12 Jun 2030.' },
 ];
