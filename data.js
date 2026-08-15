@@ -227,7 +227,8 @@ const NODES = {
       'Ask for a fresh Surat Kontrol at the end of each visit, so the chain never breaks.',
     ],
     pitfalls: [
-      'One Surat Kontrol = one visit, on the date printed on it. Since 1 June 2026 you cannot be served earlier than that date. If you cannot make it, contact the hospital to reschedule before the date passes.',
+      'One control letter = one visit. The SKDP form gives the window as up to one month from the printed control date, so arriving late is survivable — but since 1 June 2026 you cannot be served EARLIER than that date, and a late arrival needs online registration at least the day before.',
+      'Expect two papers for one appointment: the SRK printed by the BPJS system and the hospital’s own SKDP form with your appointment time and queue number. Keep both — the desk may ask for either.',
       'The chain only survives while the underlying FKTP referral is inside its 90 days. Once that lapses, no more control letters can be issued against it.',
       'A Surat Kontrol is tied to the same hospital, doctor and diagnosis. It will not transfer elsewhere.',
       'Confirm your card shows AKTIF in Mobile JKN before you travel.',
@@ -247,7 +248,7 @@ const NODES = {
       'Call BPJS 165 if either counter refuses.',
     ],
     pitfalls: [
-      'The exception list is narrow: only haemodialysis, haemophilia and thalassaemia referrals can be renewed by the hospital itself through VClaim. Post-operative ENT, orthopaedic and similar care is not on it.',
+      'The exception list is narrow and is printed on the SKDP form itself: haemodialysis, chemotherapy, thalassaemia and haemophilia. Those four can reuse the same control-letter number for up to a month, until the original FKTP referral expires. Post-operative ENT, orthopaedic, dermatology and similar care is not on the list — one letter, one visit.',
       'BPJS does not reimburse you personally at a partnered hospital. If you pay out of pocket by choice, that money is gone.',
       'Confirm your card shows AKTIF in Mobile JKN. An inactive card is processed as umum, and per the rule above that visit is unrecoverable.',
     ],
