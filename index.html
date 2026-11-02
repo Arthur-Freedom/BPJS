@@ -57,10 +57,9 @@
       <p class="kicker">Fasilitas Kesehatan · Rujukan · Bali</p>
       <h1>Which hospital can your <span class="ink-accent">referral</span> actually reach?</h1>
       <p class="lede">
-        Indonesia has two different numbering systems that both get called “level,” a referral ladder
-        the government has announced it will abolish but which is still the live rule in every clinic,
-        and a dropdown at your Faskes that quietly filters hospitals out without telling anyone why.
-        This is a map of that logic.
+        Hospital class, BPJS facility level and the services a hospital can provide are different things.
+        Use this guide to ask about your referral route, check a dated hospital-registry snapshot,
+        and distinguish national announcements from changes confirmed at your own FKTP.
       </p>
       <p class="disclaim">
         Unofficial reference, built from public sources. Verify anything that matters with
@@ -81,14 +80,14 @@
         <dt>FKTP <span class="alt">Faskes 1</span></dt>
         <dd>
           <em>Fasilitas Kesehatan Tingkat Pertama</em> — first tier. Your registered Puskesmas,
-          klinik pratama or solo GP. <strong>The only place that can issue you a referral.</strong>
+          klinik pratama or solo GP. <strong>The usual starting point for planned BPJS care.</strong> Hospitals can also arrange onward referrals.
         </dd>
       </div>
       <div>
         <dt>FKRTL</dt>
         <dd>
           <em>Fasilitas Kesehatan Rujukan Tingkat Lanjutan</em> — the advanced referral tier, i.e.
-          hospitals. Everything in the table below is an FKRTL.
+          advanced facilities such as hospitals. The table also identifies a historical FKTP entry and hospitals not found in the snapshot.
         </dd>
       </div>
     </dl>
@@ -134,13 +133,15 @@
         <h2>Hospital lookup</h2>
       </div>
       <p class="band-note">
-        Legacy Kemenkes class, and the referral tier it implies under the ladder that most FKTPs still
-        run. <strong>Kelas A and B sit at Tingkat 3</strong> — the step your Faskes often cannot reach directly.
+        Legacy Kemenkes class is shown for context. <strong>It does not determine a referral route.</strong>
+        Permenkes 16/2024 bases referrals on medical need, service capability and accessibility.
+        FKTP/FKRTL below identifies the registry category, not a guaranteed destination.
       </p>
       <p class="band-note tight">
-        A high class means nothing if the hospital does not take BPJS. Every BPJS value here was checked
-        on <strong>26 July 2026 against BPJS's own Aplicares registry</strong>, which returned
-        <strong>70 contracted hospitals across Bali</strong>. Partnerships lapse and get renegotiated, so
+        Hospital listings were checked on <strong>2 November 2026 against BPJS’s Aplicares registry</strong>:
+        <strong>72 listings across all nine Bali regencies</strong>, including two marked UGD.
+        RS Pratama Kubu’s first-level registration remains dated 26 July. A listing is not a promise of
+        service availability, and absence does not by itself establish contract status. Always
         re-check at <a href="https://faskes.bpjs-kesehatan.go.id">faskes.bpjs-kesehatan.go.id</a> before
         you travel. This list covers the hospitals people ask about; it is not every facility in Bali.
       </p>
@@ -166,9 +167,9 @@
           <label for="bp">BPJS</label>
           <select id="bp">
             <option value="">Any status</option>
-            <option value="yes">Takes referrals</option>
-            <option value="no">Not a partner</option>
-            <option value="emergency">Emergency only</option>
+            <option value="yes">Listed in hospital snapshot</option>
+            <option value="no">Not found in snapshot</option>
+            <option value="emergency">UGD flag</option>
             <option value="fktp">Tingkat 1 only</option>
           </select>
         </div>
@@ -177,9 +178,9 @@
       <p class="count" id="count" aria-live="polite"></p>
       <div class="tablewrap">
         <table class="htable">
-          <caption class="vh">Bali hospitals with Kemenkes class, BPJS referral tier, and BPJS partnership status verified 26 July 2026</caption>
+          <caption class="vh">Bali hospitals with legacy class, facility category, and dated Aplicares status; hospital snapshot 2 November 2026</caption>
           <thead>
-            <tr><th>Hospital</th><th>Regency</th><th class="c">Class</th><th class="c">Tier</th><th class="c">BPJS</th><th>Notes</th></tr>
+            <tr><th>Hospital</th><th>Regency</th><th class="c">Class</th><th class="c">Facility level</th><th class="c">BPJS</th><th>Notes</th></tr>
           </thead>
           <tbody id="hbody"></tbody>
         </table>
@@ -272,11 +273,12 @@
       </div>
       <ul class="srcs" role="list">
         <li><span class="when">2026-06</span><span class="what"><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf">Permenkes No. 6 Tahun 2026 (PDF)</a> — abolition of hospital classes</span></li>
-        <li><span class="when">2025-11</span><span class="what"><a href="https://kemkes.go.id/id/pemerintah-siapkan-penghapusan-rujukan-berjenjang-pasien-jkn-akan-langsung-ke-rs-yang-paling-kompeten">Kemenkes — removal of tiered referral</a></span></li>
+        <li><span class="when">2026-09</span><span class="what"><a href="https://www.kemkes.go.id/id/pangkas-antrian-kemenkes-uji-coba-sistem-rujukan-jkn-tanpa-jenjang-di-kota-bandung">Kemenkes — Bandung pilot preparations, 25 September</a></span></li>
+        <li><span class="when">2026-10</span><span class="what"><a href="https://www.kemkes.go.id/eng/kemenkes-uji-coba-reformasi-jkn-di-muara-enim-pasien-tak-perlu-lagi-rujukan-berjenjang">Kemenkes — Muara Enim pilot preparations, 2 October</a></span></li>
         <li><span class="when">2025-11</span><span class="what"><a href="https://nasional.kompas.com/read/2025/11/14/06274581/bpjs-klaim-tak-ada-lagi-sistem-rujukan-berjenjang-pasien-bisa-dirujuk">Kompas — BPJS on direct referral to Tipe A</a></span></li>
         <li><span class="when">2025-11</span><span class="what"><a href="https://money.kompas.com/read/2025/11/19/094437726/masa-berlaku-surat-rujukan-bpjs-kesehatan">Kompas — 90-day referral validity</a></span></li>
         <li><span class="when">2024</span><span class="what"><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2024permenkes016.pdf">Permenkes 16/2024 — rujukan determinants</a> — Pasal 2, 4, 5, 9: competency, distance, capacity</span></li>
-        <li><span class="when">2026-07</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id/aplicares/">BPJS Aplicares registry</a> — source for every BPJS status in the table <em>queried 26 Jul</em></span></li>
+        <li><span class="when">2026-11</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id/aplicares/">BPJS Aplicares registry</a> — hospital listings <em>queried 2 Nov</em>; <a href="data/bpjs-registry.json">saved snapshot</a></span></li>
         <li><span class="when">2025-11</span><span class="what"><a href="https://money.kompas.com/read/2025/11/16/192502626/cara-perpanjang-rujukan-bpjs-syarat-dan-prosedurnya">Kompas — only the FKTP renews a referral; hospitals issue surat kontrol / resume medis</a></span></li>
         <li><span class="when">2026-06</span><span class="what"><a href="https://www.detik.com/health/berita-detikhealth/d-8524076/">detikHealth — Surat Kontrol date rule, in force 1 Jun 2026</a></span></li>
         <li><span class="when">2026-01</span><span class="what"><a href="https://health.detik.com/berita-detikhealth/d-7761234/">detikHealth — Menkes: competency-based referral needs the Perpres signed first</a></span></li>
@@ -291,11 +293,11 @@
         <li><span class="when">2026-07</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id">BPJS faskes finder — current partnership status</a> <em>live database</em></span></li>
       </ul>
       <p class="disclaim last">
-        Not medical or legal advice. BPJS status for every hospital was queried from the Aplicares
-        registry on 26 July 2026 and can change without notice — re-check before you travel. Classes
+        Not medical or legal advice. Hospital registry snapshot: 2 November 2026; Kubu first-level entry: 26 July 2026.
+        Pilot announcements reviewed 2 November 2026. Listings can change — re-check before you travel. Classes
         reflect the legacy A/B/C/D system during the Permenkes 6/2026 transition (in force 12 Jun 2026,
-        transition to 12 Jun 2028). The competency-based referral reform is announced but
-        <strong>not yet in force</strong>; the tiered ladder is still the live rule.
+        transition to 12 Jun 2028). The September–October pilot announcements do not confirm a Bali rollout.
+        Check the route for your condition with your FKTP or BPJS 165.
       </p>
     </section>
 

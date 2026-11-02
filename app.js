@@ -1,5 +1,5 @@
 /* BPJS Referral Map — interaction layer.
-   Depends on data.js (HOSPITALS, NODES, MYTHS, TIMELINE, REFERRAL_TIER). */
+   Depends on data.js (HOSPITALS, NODES, MYTHS, TIMELINE, REGISTRY_META). */
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const el = (tag, cls, text) => {
@@ -304,11 +304,10 @@ function renderTable() {
     else c.append(el('span', 'pill unk', '—'));
     tr.append(c);
 
-    /* h.tier overrides the class mapping — RS Pratama Kubu is a Kelas D building
-       but a Tingkat 1 facility, so the derived value would be wrong. */
-    const tier = h.tier ?? REFERRAL_TIER[h.cls];
+    // Facility category is separate from legacy class and is not a routing guarantee.
+    const level = h.bpjs === 'fktp' ? 'FKTP' : ['yes', 'emergency'].includes(h.bpjs) ? 'FKRTL' : '—';
     const t = el('td', 'c');
-    t.append(el('span', 'tier', tier ? String(tier) : '—'));
+    t.append(el('span', 'tier', level));
     tr.append(t);
 
     const meta = BPJS_LABEL[h.bpjs];
@@ -331,7 +330,7 @@ function renderTable() {
   });
 
   const partnered = rows.filter((h) => h.bpjs === 'yes').length;
-  setCount(`${rows.length} of ${HOSPITALS.length} hospitals · ${partnered} can receive a BPJS referral`);
+  setCount(`${rows.length} of ${HOSPITALS.length} hospitals · ${partnered} listed without an UGD flag · snapshot ${REGISTRY_META.checkedAt}`);
 }
 
 /* ── static sections ──────────────────────────────────────── */

@@ -3,3 +3,4 @@
 _*.html
 .DS_Store
 Thumbs.db
+data/bpjs-registry.candidate.json

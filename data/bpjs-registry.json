@@ -1,0 +1,348 @@
+{
+  "regencies": [
+    {
+      "facilities": [
+        {
+          "code": "0225R004",
+          "name": "RSU BUNDA"
+        },
+        {
+          "code": "0225R007",
+          "name": "RSU BALIMED NEGARA"
+        },
+        {
+          "code": "0225R008",
+          "name": "RSU KERTAYASA"
+        },
+        {
+          "code": "2204R001",
+          "name": "RSU NEGARA"
+        }
+      ],
+      "area": "Jembrana",
+      "code": "0225"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0226R005",
+          "name": "RS Bhakti Rahayu Tabanan"
+        },
+        {
+          "code": "0226R008",
+          "name": "RSU KASIH IBU TABANAN"
+        },
+        {
+          "code": "0226R010",
+          "name": "RS DHARMA KERTI"
+        },
+        {
+          "code": "0226R011",
+          "name": "RSU SEMARA RATIH"
+        },
+        {
+          "code": "0226R014",
+          "name": "RSUD SINGASANA"
+        },
+        {
+          "code": "0226R015",
+          "name": "RSIA PURI BUNDA TABANAN"
+        },
+        {
+          "code": "0226R016",
+          "name": "RSIA CAHAYA BUNDA"
+        },
+        {
+          "code": "2202R001",
+          "name": "RSUD TABANAN"
+        },
+        {
+          "code": "2202R002",
+          "name": "RS.WISMA PRASHANTI"
+        }
+      ],
+      "area": "Tabanan",
+      "code": "0226"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0226R017",
+          "name": "RSUD SUWITI (UGD)"
+        },
+        {
+          "code": "0227R003",
+          "name": "RSU SURYA HUSADHA NUSADUA"
+        },
+        {
+          "code": "0227R004",
+          "name": "RSU KASIH IBU KEDONGANAN"
+        },
+        {
+          "code": "0227R005",
+          "name": "RS SILOAM BALI"
+        },
+        {
+          "code": "0227R012",
+          "name": "RSU BALI JIMBARAN"
+        },
+        {
+          "code": "0227R013",
+          "name": "RS UNIVERSITAS UDAYANA"
+        },
+        {
+          "code": "0227R015",
+          "name": "RSU GARBA MED KEROBOKAN"
+        },
+        {
+          "code": "0227R016",
+          "name": "RSU MURNI TEGUH TUBAN BALI"
+        },
+        {
+          "code": "0227R017",
+          "name": "RS WINDU HUSADA"
+        },
+        {
+          "code": "0227R018",
+          "name": "RSUD GIRI ASIH (UGD)"
+        },
+        {
+          "code": "0227R019",
+          "name": "RUMAH SAKIT HERMINA BADUNG"
+        },
+        {
+          "code": "2203R001",
+          "name": "RSD MANGUSADA KABUPATEN BADUNG"
+        }
+      ],
+      "area": "Badung",
+      "code": "0227"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0228R005",
+          "name": "RSU Ganesha"
+        },
+        {
+          "code": "0228R006",
+          "name": "RSU Ari Canti"
+        },
+        {
+          "code": "0228R007",
+          "name": "RSU Famili Husada"
+        },
+        {
+          "code": "0228R008",
+          "name": "RSU KASIH IBU SABA"
+        },
+        {
+          "code": "0228R009",
+          "name": "RSU Payangan"
+        },
+        {
+          "code": "0228R010",
+          "name": "RSU KENAK MEDIKA"
+        },
+        {
+          "code": "0228R011",
+          "name": "RUMAH SAKIT UMUM WARMADEWA"
+        },
+        {
+          "code": "2207R001",
+          "name": "RSUD SANJIWANI GIANYAR"
+        },
+        {
+          "code": "2207R004",
+          "name": "RSU PREMAGANA"
+        }
+      ],
+      "area": "Gianyar",
+      "code": "0228"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0229R003",
+          "name": "RSU Bintang"
+        },
+        {
+          "code": "0229R004",
+          "name": "RSU PERMATA HATI"
+        },
+        {
+          "code": "0229R005",
+          "name": "RSUD GEMA SANTI NUSA PENIDA"
+        },
+        {
+          "code": "0229R006",
+          "name": "RSU GRHA BHAKTI MEDIKA"
+        },
+        {
+          "code": "2205R001",
+          "name": "RSUD Klungkung"
+        }
+      ],
+      "area": "Klungkung",
+      "code": "0229"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0230R005",
+          "name": "RSU BMC"
+        },
+        {
+          "code": "2206R002",
+          "name": "RS Jiwa Manah Shanti Mahottama"
+        },
+        {
+          "code": "2206R003",
+          "name": "RSUD  Bangli"
+        }
+      ],
+      "area": "Bangli",
+      "code": "0230"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0231R001",
+          "name": "RSU Bali Med Karangasem"
+        },
+        {
+          "code": "0231R002",
+          "name": "RUMAH SAKIT KASNA MEDIKA"
+        },
+        {
+          "code": "2208R002",
+          "name": "RSUD Karangasem"
+        }
+      ],
+      "area": "Karangasem",
+      "code": "0231"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0232R007",
+          "name": "RS SHANTI GRAHA"
+        },
+        {
+          "code": "0232R008",
+          "name": "RS BALIMED BULELENG"
+        },
+        {
+          "code": "0232R009",
+          "name": "RSUD TANGGUWISIA"
+        },
+        {
+          "code": "0232R010",
+          "name": "RSUD Giri Emas"
+        },
+        {
+          "code": "0232R011",
+          "name": "RSIA PURI BUNDA SINGARAJA"
+        },
+        {
+          "code": "2201R001",
+          "name": "RSUD BULELENG"
+        },
+        {
+          "code": "2201R003",
+          "name": "RSU.KARYA DHARMA HUSADA"
+        },
+        {
+          "code": "2201R004",
+          "name": "RSU PARAMA SIDHI"
+        },
+        {
+          "code": "2201R005",
+          "name": "RSU KERTHA USADA"
+        },
+        {
+          "code": "2201R006",
+          "name": "RST TK IV SINGARAJA"
+        }
+      ],
+      "area": "Buleleng",
+      "code": "0232"
+    },
+    {
+      "facilities": [
+        {
+          "code": "0233R017",
+          "name": "RSU BALI ROYAL"
+        },
+        {
+          "code": "0233R019",
+          "name": "RSU DHARMA YADNYA"
+        },
+        {
+          "code": "0233R020",
+          "name": "RSIA PURI BUNDA DENPASAR"
+        },
+        {
+          "code": "0233R022",
+          "name": "RS SURYA HUSADHA DPS"
+        },
+        {
+          "code": "0233R023",
+          "name": "RSU SURYA HUSADHA UBUNG"
+        },
+        {
+          "code": "0233R024",
+          "name": "RS BALIMED DENPASAR"
+        },
+        {
+          "code": "0233R028",
+          "name": "RSU PRIMA MEDIKA"
+        },
+        {
+          "code": "0233R778",
+          "name": "RSIA PUCUK PERMATA HATI"
+        },
+        {
+          "code": "0233R779",
+          "name": "RSUD BALI MANDARA PROV. BALI"
+        },
+        {
+          "code": "0233R780",
+          "name": "RS KHUSUS MATA RAMATA"
+        },
+        {
+          "code": "2209R001",
+          "name": "BLU RSUP P. D. I.G.N.G NGOERAH"
+        },
+        {
+          "code": "2209R002",
+          "name": "RSUD WANGAYA"
+        },
+        {
+          "code": "2209R003",
+          "name": "RSU PURI RAHARJA"
+        },
+        {
+          "code": "2209R004",
+          "name": "RUMKIT TK. II UDAYANA"
+        },
+        {
+          "code": "2209R005",
+          "name": "RSU BHAKTI RAHAYU DENPASAR"
+        },
+        {
+          "code": "2209R006",
+          "name": "RS BHAYANGKARA DENPASAR"
+        },
+        {
+          "code": "2209R016",
+          "name": "RS MATA BALI MANDARA PROV.BALI"
+        }
+      ],
+      "area": "Denpasar",
+      "code": "0233"
+    }
+  ],
+  "checkedAt": "2026-11-02T04:14:04.8781410+00:00",
+  "source": "https://faskes.bpjs-kesehatan.go.id/aplicares/Peta/getDataKetersediaanFaskes"
+}

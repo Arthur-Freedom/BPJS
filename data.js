@@ -3,123 +3,127 @@
    Hospital classes are the legacy Kemenkes A/B/C/D system. Permenkes 6/2026 was
    signed 4 Jun 2026 and promulgated 12 Jun 2026, replacing classes with
    per-service ratings (paripurna/utama/madya/dasar). The transition runs to
-   12 Jun 2028, so the letters are still what hospitals and P-Care use.
+   12 Jun 2028. Retained letters are historical context, not routing rules.
 
-   BPJS partnership: every value below was checked on 26 Jul 2026 against BPJS's
+   Hospital listings were checked on 2 Nov 2026 against BPJS's
    own Aplicares registry (the data behind faskes.bpjs-kesehatan.go.id):
      POST faskes.bpjs-kesehatan.go.id/aplicares/Peta/getDataKetersediaanFaskes
      {"param":"9","jnsppk":"R","kdprop":"<regency>"}
    Bali regency codes: 0225 Jembrana, 0226 Tabanan, 0227 Badung, 0228 Gianyar,
    0229 Klungkung, 0230 Bangli, 0231 Karangasem, 0232 Buleleng, 0233 Denpasar.
-   That sweep returned 70 contracted FKRTL across Bali.
+   That sweep returned 72 hospital listings across Bali.
 
    Do NOT infer partnership from ownership. Government ownership does not imply a
    contract: RSUD Giri Asih and RSUD Suwiti are both in the registry flagged
-   "(UGD)" — emergency only. Re-run the sweep rather than guessing. */
+   "(UGD)". The Kubu FKTP entry remains dated July 2026. A registry listing
+   alone does not guarantee referral eligibility. Re-run the sweep rather than guessing. */
 
-const REFERRAL_TIER = { A: 3, B: 3, C: 2, D: 2 };
+const REGISTRY_META = { checkedAt: '2026-11-02', hospitalCount: 72 };
 
 /* kind: 'umum' | 'khusus' (specialty — only takes referrals in its specialty).
-   bpjs: 'yes'       in the Aplicares FKRTL registry on 26 Jul 2026
+   bpjs: 'yes'       in the Aplicares FKRTL registry on 2 Nov 2026
          'emergency' in the registry but flagged UGD/emergency only
-         'no'        NOT in the registry — cannot receive a BPJS referral
+         'no'        not found in the dated registry snapshot; confirm current status
          'fktp'      registered as a Tingkat 1 facility, not a referral hospital
-   cls: null means the Kemenkes class was not verified; tier renders as unknown. */
+   cls: null means the Kemenkes class was not verified; display as unknown; no routing tier is inferred from class. */
 const HOSPITALS = [
   // ── Kelas A ──
-  { name: 'RSUP Prof. dr. I.G.N.G. Ngoerah', alias: 'Sanglah', area: 'Denpasar', cls: 'A', kind: 'umum', bpjs: 'yes', note: 'National referral hospital for Bali & Nusa Tenggara' },
-  { name: 'RS Mata Bali Mandara', area: 'Denpasar', cls: 'A', kind: 'khusus', bpjs: 'yes', note: 'Eye specialty only. Provincial government. Kelas A puts it at Tingkat 3 — your FKTP often cannot reach it directly; RS Mata Ramata is the Tingkat 2 alternative.' },
-  { name: 'RS Jiwa Manah Shanti Mahottama', alias: 'RS Jiwa Provinsi Bali', area: 'Bangli', cls: 'A', kind: 'khusus', bpjs: 'yes', note: 'Psychiatric specialty only. Renamed from RS Jiwa Provinsi Bali on 24 Dec 2024.' },
+  { name: 'RSUP Prof. dr. I.G.N.G. Ngoerah', registryCode: '2209R001', alias: 'Sanglah', area: 'Denpasar', cls: 'A', kind: 'umum', bpjs: 'yes', note: 'National referral hospital for Bali & Nusa Tenggara' },
+  { name: 'RS Mata Bali Mandara', registryCode: '2209R016', area: 'Denpasar', cls: 'A', kind: 'khusus', bpjs: 'yes', note: 'Eye specialty only. Provincial government. Ask your FKTP which eye services and destinations are available for your clinical needs; class alone does not decide access.' },
+  { name: 'RS Jiwa Manah Shanti Mahottama', registryCode: '2206R002', alias: 'RS Jiwa Provinsi Bali', area: 'Bangli', cls: 'A', kind: 'khusus', bpjs: 'yes', note: 'Psychiatric specialty only. Renamed from RS Jiwa Provinsi Bali on 24 Dec 2024.' },
 
   // ── Kelas B ──
-  { name: 'Siloam Hospitals Bali', alias: 'Siloam Denpasar, Sunset Road, RS Siloam Bali', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Highest-class private hospital in Bali. Registry code 0227R005. Runs a separate Siloam Clinic registered as an FKTP.' },
-  { name: 'RSUD Wangaya', area: 'Denpasar', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'City government' },
-  { name: 'RSUD Bali Mandara', area: 'Denpasar', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Provincial government' },
+  { name: 'Siloam Hospitals Bali', registryCode: '0227R005', alias: 'Siloam Denpasar, Sunset Road, RS Siloam Bali', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Highest-class private hospital in Bali. Registry code 0227R005. Runs a separate Siloam Clinic registered as an FKTP.' },
+  { name: 'RSUD Wangaya', registryCode: '2209R002', area: 'Denpasar', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'City government' },
+  { name: 'RSUD Bali Mandara', registryCode: '0233R779', area: 'Denpasar', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Provincial government' },
   { name: 'RSGM Saraswati', alias: 'RS Gigi & Mulut Saraswati, Universitas Mahasaraswati', area: 'Denpasar', cls: 'B', kind: 'khusus', bpjs: 'no', note: 'Dental and oral specialty only. Not in the BPJS FKRTL registry.' },
-  { name: 'RS Universitas Udayana', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Jimbaran. State university hospital.' },
-  { name: 'RSD Mangusada', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
+  { name: 'RS Universitas Udayana', registryCode: '0227R013', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Jimbaran. State university hospital.' },
+  { name: 'RSD Mangusada', registryCode: '2203R001', area: 'Badung', cls: 'B', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
   { name: 'BIMC Nusa Dua', alias: 'BIMC Siloam Nusa Dua', area: 'Badung', cls: 'B', kind: 'khusus', bpjs: 'no', note: 'Surgical specialty. Not in the BPJS registry anywhere in Bali. International/private-pay: USD deposits, direct billing with foreign insurers.' },
-  { name: 'RSUD Buleleng', area: 'Buleleng', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Bangli', area: 'Bangli', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Klungkung', area: 'Klungkung', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Sanjiwani', area: 'Gianyar', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Tabanan', area: 'Tabanan', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Buleleng', registryCode: '2201R001', area: 'Buleleng', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Bangli', registryCode: '2206R003', area: 'Bangli', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Klungkung', registryCode: '2205R001', area: 'Klungkung', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Sanjiwani', registryCode: '2207R001', area: 'Gianyar', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Tabanan', registryCode: '2202R001', area: 'Tabanan', cls: 'B', kind: 'umum', bpjs: 'yes', note: '' },
 
   // ── Kelas C ──
-  { name: 'RS Kasih Ibu Denpasar', alias: 'Teuku Umar, KIH', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'no', note: 'Ended BPJS cooperation on 31 Dec 2016 and is absent from the registry today. Private-pay for planned care. Its Kedonganan, Saba and Tabanan branches ARE contracted.' },
-  { name: 'RS Kasih Ibu Kedonganan', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R004' },
-  { name: 'RS Kasih Ibu Saba', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Registry code 0228R008' },
-  { name: 'RS Kasih Ibu Tabanan', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Left BPJS in Dec 2016 and rejoined in 2017. Registry code 0226R008.' },
-  { name: 'RS Surya Husadha Denpasar', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Surya Husadha Ubung', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Surya Husadha Nusa Dua', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Bali Royal', alias: 'BROS', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Prima Medika', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS BaliMed Denpasar', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Puri Raharja', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Bhayangkara Denpasar', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'POLRI hospital, but open to the general public on BPJS — you do not need to be police.' },
-  { name: 'RS Dharma Yadnya', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'Rumkit TK. II Udayana', alias: 'RS Tk II Udayana, army hospital', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Army hospital, but open to the general public on BPJS. Registry code 2209R004.' },
-  { name: 'RS Khusus Mata Ramata', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Eye specialty only. Bali’s first private eye hospital. At Tingkat 2 your FKTP can usually reach it directly, unlike Kelas A RS Mata Bali Mandara.' },
+  { name: 'RS Kasih Ibu Denpasar', alias: 'Teuku Umar, KIH', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'no', note: 'Ended BPJS cooperation on 31 Dec 2016 and is absent from the 2 Nov 2026 hospital registry snapshot. Confirm planned-care coverage with BPJS before booking. Its Kedonganan, Saba and Tabanan branches ARE contracted.' },
+  { name: 'RS Kasih Ibu Kedonganan', registryCode: '0227R004', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R004' },
+  { name: 'RS Kasih Ibu Saba', registryCode: '0228R008', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Registry code 0228R008' },
+  { name: 'RS Kasih Ibu Tabanan', registryCode: '0226R008', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Left BPJS in Dec 2016 and rejoined in 2017. Registry code 0226R008.' },
+  { name: 'RS Surya Husadha Denpasar', registryCode: '0233R022', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Surya Husadha Ubung', registryCode: '0233R023', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Surya Husadha Nusa Dua', registryCode: '0227R003', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Bali Royal', registryCode: '0233R017', alias: 'BROS', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Prima Medika', registryCode: '0233R028', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS BaliMed Denpasar', registryCode: '0233R024', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Puri Raharja', registryCode: '2209R003', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Bhayangkara Denpasar', registryCode: '2209R006', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'POLRI hospital, but open to the general public on BPJS — you do not need to be police.' },
+  { name: 'RS Dharma Yadnya', registryCode: '0233R019', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'Rumkit TK. II Udayana', registryCode: '2209R004', alias: 'RS Tk II Udayana, army hospital', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Army hospital, but open to the general public on BPJS. Registry code 2209R004.' },
+  { name: 'RS Khusus Mata Ramata', registryCode: '0233R780', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Eye specialty only. Bali’s first private eye hospital. Ask your FKTP about current eye-service availability and referral eligibility.' },
   { name: 'RS Manuaba', area: 'Denpasar', cls: 'C', kind: 'umum', bpjs: 'no', note: 'Not in the BPJS FKRTL registry' },
-  { name: 'Bali International Hospital', alias: 'BIH Sanur', area: 'Denpasar', cls: null, kind: 'umum', bpjs: 'no', note: 'Opened Apr 2025 in the Sanur health SEZ. Heavily marketed to foreign patients; not in the BPJS FKRTL registry as of 26 Jul 2026.' },
-  { name: 'RSIA Puri Bunda Denpasar', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only. Left BPJS Dec 2016, since rejoined.' },
+  { name: 'Bali International Hospital', alias: 'BIH Sanur', area: 'Denpasar', cls: null, kind: 'umum', bpjs: 'no', note: 'Opened Apr 2025 in the Sanur health SEZ. Heavily marketed to foreign patients; not in the BPJS FKRTL registry as of 2 Nov 2026.' },
+  { name: 'RSIA Puri Bunda Denpasar', registryCode: '0233R020', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only. Left BPJS Dec 2016, since rejoined.' },
   { name: 'RSIA Harapan Bunda', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'no', note: 'Maternal & child only. Not in the BPJS FKRTL registry.' },
-  { name: 'RSIA Pucuk Permata Hati', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
+  { name: 'RSIA Pucuk Permata Hati', registryCode: '0233R778', area: 'Denpasar', cls: 'C', kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
   { name: 'BIMC Kuta', area: 'Badung', cls: 'C', kind: 'khusus', bpjs: 'no', note: 'Surgical specialty. Not in the BPJS registry. International/private-pay, same model as BIMC Nusa Dua.' },
-  { name: 'RS Bali Jimbaran', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Windu Husada', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R017' },
-  { name: 'RSU Garba Med Kerobokan', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R015' },
-  { name: 'RSU Murni Teguh Tuban Bali', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R016' },
-  { name: 'RSUD Giri Asih', area: 'Badung', cls: null, kind: 'umum', bpjs: 'emergency', note: 'Listed in the registry as "(UGD)" — emergency only. Not yet contracted for planned referrals; accreditation pending.' },
-  { name: 'RSUD Suwiti', area: 'Badung', cls: null, kind: 'umum', bpjs: 'emergency', note: 'Listed in the registry as "(UGD)" — emergency only.' },
-  { name: 'RS BaliMed Buleleng', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Parama Sidhi', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Kertha Usada', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSIA Puri Bunda Singaraja', area: 'Buleleng', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
-  { name: 'RS Ari Canti', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Ganesha', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Premagana', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Famili Husada', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSU Payangan', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSU Kenak Medika', area: 'Gianyar', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0228R010' },
-  { name: 'RSUD Negara', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
-  { name: 'RS BaliMed Negara', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Bunda Jembrana', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Karangasem', area: 'Karangasem', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
-  { name: 'RS BaliMed Karangasem', area: 'Karangasem', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Kasna Medika', area: 'Karangasem', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0231R002' },
-  { name: 'RS Bintang Klungkung', area: 'Klungkung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Permata Hati', area: 'Klungkung', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Semarapura. Registry code 0229R004.' },
-  { name: 'RSU Grha Bhakti Medika', area: 'Klungkung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0229R006' },
-  { name: 'RS Bangli Medika Canti', alias: 'RSU BMC', area: 'Bangli', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Wisma Prashanti', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Semara Ratih', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Singasana', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Dharma Kerti', area: 'Tabanan', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0226R010' },
-  { name: 'RSIA Cahaya Bunda', area: 'Tabanan', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
-  { name: 'RSIA Puri Bunda Tabanan', area: 'Tabanan', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
+  { name: 'RS Bali Jimbaran', registryCode: '0227R012', area: 'Badung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Windu Husada', registryCode: '0227R017', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R017' },
+  { name: 'RSU Garba Med Kerobokan', registryCode: '0227R015', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R015' },
+  { name: 'RSU Murni Teguh Tuban Bali', registryCode: '0227R016', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0227R016' },
+  { name: 'RSUD Giri Asih', registryCode: '0227R018', area: 'Badung', cls: null, kind: 'umum', bpjs: 'emergency', note: 'Listed in the registry as "(UGD)" — emergency only. Confirm planned-referral eligibility with BPJS; the registry flag does not explain the reason.' },
+  { name: 'RSUD Suwiti', registryCode: '0226R017', area: 'Badung', cls: null, kind: 'umum', bpjs: 'emergency', note: 'Listed in the registry as "(UGD)" — emergency only.' },
+  { name: 'RS BaliMed Buleleng', registryCode: '0232R008', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Parama Sidhi', registryCode: '2201R004', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Kertha Usada', registryCode: '2201R005', area: 'Buleleng', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSIA Puri Bunda Singaraja', registryCode: '0232R011', area: 'Buleleng', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
+  { name: 'RS Ari Canti', registryCode: '0228R006', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Ganesha', registryCode: '0228R005', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Premagana', registryCode: '2207R004', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Famili Husada', registryCode: '0228R007', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSU Payangan', registryCode: '0228R009', area: 'Gianyar', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSU Kenak Medika', registryCode: '0228R010', area: 'Gianyar', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0228R010' },
+  { name: 'RSUD Negara', registryCode: '2204R001', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
+  { name: 'RS BaliMed Negara', registryCode: '0225R007', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Bunda Jembrana', registryCode: '0225R004', area: 'Jembrana', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Karangasem', registryCode: '2208R002', area: 'Karangasem', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
+  { name: 'RS BaliMed Karangasem', registryCode: '0231R001', area: 'Karangasem', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Kasna Medika', registryCode: '0231R002', area: 'Karangasem', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0231R002' },
+  { name: 'RS Bintang Klungkung', registryCode: '0229R003', area: 'Klungkung', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Permata Hati', registryCode: '0229R004', area: 'Klungkung', cls: 'C', kind: 'umum', bpjs: 'yes', note: 'Semarapura. Registry code 0229R004.' },
+  { name: 'RSU Grha Bhakti Medika', registryCode: '0229R006', area: 'Klungkung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0229R006' },
+  { name: 'RS Bangli Medika Canti', registryCode: '0230R005', alias: 'RSU BMC', area: 'Bangli', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Wisma Prashanti', registryCode: '2202R002', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Semara Ratih', registryCode: '0226R011', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Singasana', registryCode: '0226R014', area: 'Tabanan', cls: 'C', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Dharma Kerti', registryCode: '0226R010', area: 'Tabanan', cls: null, kind: 'umum', bpjs: 'yes', note: 'Registry code 0226R010' },
+  { name: 'RSIA Cahaya Bunda', registryCode: '0226R016', area: 'Tabanan', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
+  { name: 'RSIA Puri Bunda Tabanan', registryCode: '0226R015', area: 'Tabanan', cls: null, kind: 'khusus', bpjs: 'yes', note: 'Maternal & child only' },
 
   // ── Kelas D ──
-  { name: 'RS Bhakti Rahayu Denpasar', area: 'Denpasar', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RS Bhakti Rahayu Tabanan', area: 'Tabanan', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RSUD Gema Santi Nusa Penida', area: 'Klungkung', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
-  { name: 'RSUD Tangguwisia', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Upgraded from Pratama to full RSUD Tipe D' },
-  { name: 'RSUD Giri Emas', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Upgraded from Pratama to full RSUD Tipe D' },
-  { name: 'RS Shanti Graha', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
-  { name: 'RST TK. IV Singaraja', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Military hospital, but open to the general public on BPJS.' },
-  { name: 'RSU Karya Dharma Husada', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Registry code 2201R003' },
-  { name: 'RS Kertayasa', area: 'Jembrana', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Bhakti Rahayu Denpasar', registryCode: '2209R005', area: 'Denpasar', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RS Bhakti Rahayu Tabanan', registryCode: '0226R005', area: 'Tabanan', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RSUD Gema Santi Nusa Penida', registryCode: '0229R005', area: 'Klungkung', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Regency government' },
+  { name: 'RSUD Tangguwisia', registryCode: '0232R009', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Upgraded from Pratama to full RSUD Tipe D' },
+  { name: 'RSUD Giri Emas', registryCode: '0232R010', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Upgraded from Pratama to full RSUD Tipe D' },
+  { name: 'RS Shanti Graha', registryCode: '0232R007', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
+  { name: 'RST TK. IV Singaraja', registryCode: '2201R006', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Military hospital, but open to the general public on BPJS.' },
+  { name: 'RSU Karya Dharma Husada', registryCode: '2201R003', area: 'Buleleng', cls: 'D', kind: 'umum', bpjs: 'yes', note: 'Registry code 2201R003' },
+  { name: 'RS Kertayasa', registryCode: '0225R008', area: 'Jembrana', cls: 'D', kind: 'umum', bpjs: 'yes', note: '' },
   { name: 'RS Graha Asih', area: 'Badung', cls: 'D', kind: 'umum', bpjs: 'no', note: 'Not in the BPJS FKRTL registry' },
   { name: 'RS Bali Holistik', area: 'Tabanan', cls: 'D', kind: 'umum', bpjs: 'no', note: 'Belayu, Kec. Marga, Tabanan — not Karangasem. Not in the BPJS FKRTL registry.' },
-  { name: 'RS Pratama Kubu', area: 'Karangasem', cls: 'D', kind: 'umum', bpjs: 'fktp', tier: 1, note: 'Registered with BPJS as a Klinik Pratama (0231B003) — a Tingkat 1 facility. You cannot be referred here.' },
+  { name: 'RS Pratama Kubu', area: 'Karangasem', cls: 'D', kind: 'umum', bpjs: 'fktp', checkedAt: '2026-07-26', note: 'Klinik Pratama registration 0231B003 was checked on 26 Jul 2026. Absent from the 2 Nov hospital registry; first-level registration needs rechecking.' },
+  // Added from the 2 Nov 2026 registry; legacy class not independently verified.
+  { name: 'RS Hermina Badung', registryCode: '0227R019', area: 'Badung', cls: null, kind: 'umum', bpjs: 'yes', note: 'Listed as RUMAH SAKIT HERMINA BADUNG.' },
+  { name: 'RSU Warmadewa', registryCode: '0228R011', area: 'Gianyar', cls: null, kind: 'umum', bpjs: 'yes', note: 'Listed as RUMAH SAKIT UMUM WARMADEWA.' },
 ];
 
 const BPJS_LABEL = {
-  yes:       { mark: '✓', text: 'Yes',       title: 'In the BPJS FKRTL registry on 26 Jul 2026' },
-  emergency: { mark: '!', text: 'ER only',   title: 'In the registry flagged UGD — emergency only, not for planned referrals' },
-  no:        { mark: '✕', text: 'No',        title: 'Not in the BPJS FKRTL registry — cannot receive a referral' },
-  fktp:      { mark: '1', text: 'Tingkat 1', title: 'Registered as a first-tier facility, not a referral hospital' },
+  yes:       { mark: '✓', text: 'Listed',     title: 'Listed in the Aplicares hospital registry on 2 Nov 2026; confirm the service and referral with BPJS' },
+  emergency: { mark: '!', text: 'UGD',        title: 'Listed with an UGD flag on 2 Nov 2026; confirm planned-care eligibility with BPJS' },
+  no:        { mark: '—', text: 'Not listed', title: 'Not found in the 2 Nov 2026 hospital snapshot; absence alone does not prove current contract status' },
+  fktp:      { mark: '1', text: 'FKTP (Jul)', title: 'First-level registration last checked 26 Jul 2026, not reverified by the November hospital sweep' },
 };
 
 /* The decision engine. Each node is either a question (options -> next id)
@@ -239,7 +243,7 @@ const NODES = {
     type: 'out',
     tone: 'accent',
     title: 'Get a surat kontrol from the hospital, then take it to your FKTP.',
-    lede: 'Once the referral has lapsed, only your FKTP can issue a new one — hospitals do not issue BPJS referrals. But for ongoing or post-operative care the hospital’s BPJS desk can give you a surat kontrol or resume medis, and that document is what makes the FKTP renewal straightforward. Both steps, in this order.',
+    lede: 'Ask your FKTP about renewing an expired first-level referral. For ongoing or post-operative care, ask the hospital’s BPJS desk for a medical summary or the appropriate follow-up document to support that renewal. Hospitals can also arrange onward referrals when clinically appropriate.',
     steps: [
       'Go to the BPJS Kesehatan counter inside the hospital. Ask for a surat kontrol or a resume medis for your ongoing treatment.',
       'Do this BEFORE you register at reception. Once you are processed as a self-pay (umum) patient, that visit cannot be converted to BPJS afterwards.',
@@ -270,7 +274,7 @@ const NODES = {
     type: 'out',
     tone: 'neutral',
     title: 'Start at your FKTP.',
-    lede: 'For a new condition the FKTP is the front door. That is still the live rule — the competency-based reform has been announced but is not yet in force.',
+    lede: 'For planned care, start with your registered FKTP and ask about the referral route for your condition. The September–October 2026 pilot announcements do not establish a Bali rollout or unrestricted hospital choice.',
     steps: [
       'Visit the FKTP you are registered at. Bring your BPJS card and KTP.',
       'Describe your symptoms. If the doctor agrees you need a specialist, they issue the referral in P-Care.',
@@ -292,7 +296,7 @@ const NODES = {
       { h: 'Different specialty, different mapping', d: 'A hospital mapped as a valid destination for a scarce service (rehab medik, oncology) can be filtered out for a common one (ENT, internal medicine) because nearer facilities also offer it.' },
       { h: 'Capacity exhausted for that day', d: 'HFIS capacity is per-poli, derived from the clinic’s registered service minutes and its doctors’ practice schedules. It genuinely resets daily and differs by weekday, so retrying on a different day can work.' },
       { h: 'Clinic or doctor schedule not open in HFIS', d: 'If the specialist’s schedule is not registered for the period, the clinic is not selectable at all.' },
-      { h: 'Tier ladder applied to that specialty', d: 'A Kelas B destination is offered only when Tingkat 2 facilities lack the competency. This rule is still live — the reform replacing it is not yet in force.' },
+      { h: 'Required service or referral route differs', d: 'Ask which facility can provide the needed service and whether onward referral is appropriate. Permenkes 16/2024 uses medical need and facility capability; a hospital letter class alone does not establish the route.' },
     ],
     steps: [
       'First, confirm the hospital is actually a BPJS partner. If it is not, stop — the rest cannot help.',
@@ -339,7 +343,7 @@ const MYTHS = [
   {
     claim: 'An FKTP can refer straight to a Kelas B hospital.',
     verdict: true,
-    truth: 'Permitted when the required competency is not available at Tingkat 2. The gate is whether nearer Kelas C hospitals offer the same specialty — which is why common specialties get routed down and scarce ones do not.',
+    truth: 'A letter class alone does not prohibit a destination. The referring clinician considers medical need, service capability and accessibility; confirm the available BPJS route with your FKTP.',
   },
   {
     claim: 'You can pay out of pocket and claim it back from BPJS later.',
@@ -350,7 +354,7 @@ const MYTHS = [
 
 const TIMELINE = [
   { when: '30 Jun 2025', what: 'KRIS deadline missed', d: 'Kelas Rawat Inap Standar was meant to replace the Kelas 1/2/3 ward system — one standard, max 4 beds per room, 12 criteria. The June and December 2025 deadlines both passed without a new date. As of July 2026 premiums remain tiered and most hospitals still run class-based rooms.' },
-  { when: 'Announced, not in force', what: 'Competency-based referral', d: 'Kemenkes targeted early 2026 to replace the A-B-C-D ladder with direct routing to whichever facility has the competency, via SatuSehat Rujukan. As of 26 July 2026 the enabling Perpres Jaminan Kesehatan is still unsigned — it was at Setneg as of 12 May 2026 — and BPJS confirms the tiered system is unchanged. Do not cite this at a counter. It is not yet law.' },
+  { when: 'Sep–Oct 2026', what: 'Competency-based referral pilot preparations', d: 'Kemenkes announced preparations in Bandung, Makassar, Tulungagung and Muara Enim. Its 25 September and 2 October releases describe a 12-month pilot conditional on the relevant Perpres being signed, followed by evaluation before national implementation. These announcements do not establish a Bali launch date. Confirm your local route with your FKTP or BPJS 165.' },
   { when: '1 Jun 2026', what: 'Surat Kontrol date rule', d: 'Routine kontrol visits must happen on the date printed on the letter. Arriving early is refused; arriving late may still be served but requires online registration at least the day before. BPJS’s stated aim is queue management, not patient benefit — but paired with antrean online in Mobile JKN you get an estimated service time and live queue position, which is what ends the dawn-queue habit. The trade is flexibility for predictability, and it only pays off if you actually use the app.' },
   { when: '12 Jun 2026', what: 'Permenkes 6/2026 in force', d: 'Hospital classes A/B/C/D abolished, replaced by per-service-group ratings: paripurna, utama, madya, dasar. One hospital can be utama for cardiology and madya for oncology. Signed 4 June, promulgated 12 June; two-year transition to 12 Jun 2028, with Kelas D Pratama licensed before 12 Jun 2026 having until 12 Jun 2030.' },
 ];
