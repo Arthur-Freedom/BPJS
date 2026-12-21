@@ -861,6 +861,97 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
   .evidence-list details p { margin-left: 0; }
   .band-key { column-gap: .85rem; }
 }
+/* Public appointments and insurer career timeline */
+.careers {
+  --dual: var(--ink-soft);
+  --dual: light-dark(#305795, #9ebfff);
+  max-width: 43rem; border-top: 2px solid var(--ink); margin-block: 1.5rem;
+  container-type: inline-size; font-variant-numeric: tabular-nums;
+}
+.report .careers h3 { margin: 1rem 0 .35rem; font: 700 var(--step-1)/1.25 var(--serif); }
+.careers > p, .career-controls { font-size: var(--step--1); color: var(--ink-soft); }
+.careers > p { margin-block: .55rem 1rem; }
+.career-options { display: flex; align-items: center; gap: .5rem 1rem; justify-content: space-between; flex-wrap: wrap; }
+.career-options select {
+  padding: .6rem .7rem; border: 1px solid var(--rule-hard);
+  color: var(--ink); background: var(--paper); font: inherit;
+}
+.career-options label { min-width: 0; }
+.career-options select { max-width: 100%; }
+.career-controls .all-records, .career-controls .reset-careers {
+  padding: .55rem .1rem; border: none; background: none; cursor: pointer;
+  color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .25em;
+}
+.career-count { display: inline-block; margin: .75rem .85rem .75rem 0; }
+.career-events {
+  --time-col: 5.25rem;
+  --gap: 1.45rem;
+  --spine: calc(var(--time-col) + var(--gap));
+  padding: 0; margin: 0; list-style: none;
+}
+.career-events > li { position: relative; scroll-margin-top: 1rem; }
+.career-events > li::before {
+  content: ""; position: absolute; left: var(--spine); width: 2px; inset-block: 0;
+  background: var(--rule-hard); pointer-events: none;
+}
+.report .move { max-width: none; padding: 0; border-block: 0; }
+.move > summary {
+  position: relative; list-style: none; color: var(--ink);
+  display: grid; grid-template-columns: var(--time-col) 1fr 1rem;
+  column-gap: calc(var(--gap) * 2); align-items: baseline;
+  padding-block: 1rem; font-size: var(--step--1); line-height: 1.45;
+}
+.move > summary::-webkit-details-marker { display: none; }
+.move > summary::before {
+  content: ""; position: absolute; left: calc(var(--spine) + 1px); top: 1.8rem;
+  width: .78rem; height: .78rem; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--paper);
+}
+.move > summary::after { content: "+"; font-size: 1.2rem; color: var(--accent); font-weight: 400; line-height: 1; }
+.move[open] > summary::after { content: "−"; }
+.move > summary:hover strong, .move[open] > summary strong { color: var(--accent); }
+.move time { text-align: right; font-weight: 600; color: var(--ink-soft); }
+.move-info { display: grid; gap: .28rem; }
+.move-info strong { font-size: var(--step-0); }
+.route { font-weight: 400; color: var(--ink-soft); }
+.route span[aria-hidden] { color: var(--accent); font-weight: 700; padding-inline: .1em; }
+.timing { color: var(--ink-soft); font-weight: 500; }
+[data-timing="uncertain"] .move > summary::before { background: var(--paper); border: 2px solid var(--ink-faint); }
+[data-timing="apparent"] { --marker: var(--warn); }
+[data-timing="dual"] { --marker: var(--dual); }
+[data-timing="apparent"] .move > summary::before, [data-timing="dual"] .move > summary::before {
+  background: var(--marker); outline: 1px solid var(--marker); outline-offset: 3px;
+}
+[data-timing="apparent"] .timing, [data-timing="dual"] .timing {
+  color: var(--marker); font-weight: 700; width: fit-content; padding: .15rem .45rem;
+  background: color-mix(in oklab, var(--marker) 10%, var(--paper));
+}
+.move-record {
+  margin-left: calc(var(--spine) + var(--gap)); padding: .2rem 0 1rem;
+  font-size: var(--step--1); color: var(--ink-soft);
+}
+.move-record dl { margin: 0; }
+.move-record dt { padding-top: .6rem; color: var(--ink); font-weight: 600; }
+.move-record dd { margin: .15rem 0 .35rem; }
+.move-record .finding { padding-top: .7rem; border-top: 1px solid var(--rule); color: var(--ink); }
+.move-record .case-link { font-weight: 600; }
+.report .move-record .references { margin-block: .25rem 0; }
+.careers .career-method { border-top: 1px solid var(--rule-hard); padding-block: .85rem; }
+@container (max-width: 32rem) {
+  .career-events { --gap: .95rem; --time-col: 0px; --spine: .55rem; }
+  .move > summary {
+    grid-template-columns: 1fr 1rem; column-gap: .6rem; row-gap: .35rem;
+    padding-left: calc(var(--spine) + var(--gap) + .3rem);
+  }
+  .move-info { grid-column: 1 / -1; grid-row: 2; }
+  .move > summary::after { grid-column: 2; grid-row: 1; }
+  .move > summary::before { top: 1.65rem; }
+  .move time { text-align: left; }
+  .move-record { margin-left: calc(var(--spine) + var(--gap) + .3rem); }
+  .career-options select { font-size: .93rem; }
+  .career-options { column-gap: .4rem; }
+  .career-controls .plot-modes { display: grid; grid-template-columns: 1fr 1fr; }
+}
 /* ── print ────────────────────────────────────────────────────
    People print the action list to carry to the hospital. The dark
    theme is attribute-keyed and survives print, while backgrounds are

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insurance links, oversight and corruption cases · BPJS</title>
-<meta name="description" content="What public records say about BPJS Kesehatan officials, 16 Indonesian insurers, past links to Siloam and the evidence in separate hospital claims cases.">
+<meta name="description" content="Explore the career timeline of BPJS Kesehatan officials, 16 Indonesian insurers, past links to Siloam and the evidence in separate hospital claims cases.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="theme.js"></script>
 <script defer src="navigation.js"></script>
 <script defer src="ownership.js"></script>
+<script defer src="careers.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +29,7 @@
           <li><a href="#appointments">Who appoints directors</a></li>
           <li><a href="#insurers">Insurer checks</a></li>
           <li><a href="#inhealth">Inhealth ownership</a></li>
-          <li><a href="#roles">Past positions</a></li>
+          <li><a href="#roles">Career timeline</a></li>
           <li><a href="#siloam">Siloam connection</a></li>
           <li><a href="#cases">Hospital fraud</a></li>
           <li><a href="#recovery">Recovering funds</a></li>
@@ -252,72 +253,361 @@
       </ul>
     </details>
 
-    <h2 id="roles">Who moved between BPJS and insurance companies?</h2>
-    <p>Records show moves in both directions. A commissioner oversees management, while a director
-      runs operations. Neither title by itself establishes ownership. Share disclosures below refer only to
-      the relevant insurer and reporting year.</p>
-    <ul class="case-list" role="list">
-      <li id="ali-ghufron-mukti"><strong>Ali Ghufron Mukti · Inhealth to BPJS</strong>
-        Bank Mandiri’s annual report identifies him as a former Inhealth
-        president commissioner and later independent commissioner.
-        He was sworn in as BPJS Kesehatan’s president director on 22 February 2021.
-        Inhealth records his resignation effective 24 February.
-        The law barred holding both offices at once. We found no public ruling on the apparent overlap.
-        Inhealth disclosed no shares in his name and reported commissioner pay only as a group.
-        <a href="inhealth-transition.html">Read the investigation into Mukti’s transition →</a></li>
-      <li><strong>Kemal Imam Santoso · AXA Mandiri and Reliance to BPJS</strong>
-        His published career history lists earlier president commissioner
-        posts at AXA Mandiri and PT Asuransi Reliance Indonesia, the latter in 2014–15.
-        A separate insurer, Reliance Life,
-        listed him as an independent commissioner at year-end 2015. He
-        joined the BPJS board in 2016 and served as finance and investment director.</li>
-      <li><strong>Fachmi Idris, former BPJS president director</strong>
-        His successor took office in February 2021.
-        Later that year he became an independent commissioner at Mandiri Inhealth. The role ended on
-        16 January 2023. The 2022 annual report, profile on printed page 107,
-        recorded no Inhealth shares in his name.</li>
-      <li><strong>Prastoeti Soewondo, former BPJS supervisor</strong>
-        Inhealth’s 2022 annual report
-        lists service on the BPJS supervisory board from 2014 to 2016 and a later role as an independent
-        commissioner at the insurer. It records no Inhealth shares in her name at that time.</li>
-      <li><strong>Ocke Kurniandy · BPJS to Jasindo</strong>
-        Jasindo’s management biography lists prior service as BPJS deputy director
-        for actuarial affairs and appointment as operations director at Jasindo in November 2022.
-        Its 2024 report also lists a commissioner role at Jasindo Syariah.
-        The two insurance posts do not establish continuing employment at BPJS.</li>
-      <li><strong>Oni Jauhari · BPJS to Inhealth</strong>
-        Inhealth’s 2022 report lists a BPJS human resources deputy role
-        in 2016–19 and an Inhealth operations directorship from December 2019 to June 2022.
-        It recorded no Inhealth shares.</li>
-      <li><strong>Jenni Wihartini, former BPJS deputy director</strong>
-        Inhealth’s 2025 report lists an earlier customer service role at
-        the insurer in 2009–11. Her management profile lists a BPJS role in institutional
-        relations and regulation from 2017 to 2022. She became
-        Inhealth’s operations director in January 2023.</li>
-    </ul>
+    <h2 id="roles">Who moved between BPJS and insurers?</h2>
+    <p>Public records suggest <strong>Riduan in 2014</strong> and <strong>Ali Ghufron Mukti in 2021</strong>
+      may each have held a BPJS post and an insurer role at the same time. We found no public ruling
+      that either official broke the rules.</p>
+    <section class="careers" id="overlaps" aria-labelledby="career-heading">
+      <h3 id="career-heading">Career timeline</h3>
+      <p>Open a move to see the dates and sources. Amber marks a possible overlap with BPJS.
+        Blue marks confirmed roles at two insurers at the same time.</p>
+      <div class="career-controls" hidden>
+        <div class="plot-modes" aria-label="Filter career moves" role="group">
+          <button type="button" data-filter="all" aria-pressed="true">All moves</button>
+          <button type="button" data-filter="bpjs" aria-pressed="false">Into BPJS</button>
+          <button type="button" data-filter="insurer" aria-pressed="false">To insurers</button>
+          <button type="button" data-filter="overlaps" aria-pressed="false">Overlaps</button>
+        </div>
+        <div class="career-options">
+          <label><span class="vh">Filter by official</span><select id="career-person"><option value="">All officials</option></select></label>
+          <button type="button" class="all-records" aria-controls="career-events">Expand all</button>
+        </div>
+        <p class="career-count" role="status"></p>
+        <button type="button" class="reset-careers" hidden>Clear filters</button>
+      </div>
+      <ol class="career-events" id="career-events" role="list">
+        <li id="riduan" data-direction="bpjs" data-timing="apparent">
+          <details class="move">
+            <summary>
+              <time datetime="2014-01">Jan 2014</time>
+              <span class="move-info">
+                <strong>Riduan</strong>
+                <span class="route">Mandiri AXA General Insurance <span aria-hidden="true">→</span><span class="vh">to</span> BPJS Kesehatan</span>
+                <span class="timing">Apparent overlap · Jan–May 2014</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>Feb 2012 – May 2014</dt>
+                <dd>Commissioner at Mandiri AXA General Insurance.</dd>
+                <dt>Dec 2013 – Feb 2016</dt>
+                <dd>Bank Mandiri lists a combined term as finance and investment director at PT Askes and its successor, BPJS Kesehatan.</dd>
+                <dt>1 Jan 2014</dt>
+                <dd>BPJS Kesehatan began operating. The BPJS law transferred the initial board from Askes. The financial regulator lists Riduan among the BPJS directors in its 2014 directory.</dd>
+              </dl>
+              <p class="finding">The two reported terms overlap into May 2014. The records give no exact May departure day. We found no ruling on these dates or evidence of simultaneous pay.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Riduan, Jan 2014 </span><span class="ref-count">4</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.bankmandiri.co.id/documents/20143/32587/Annual%2BReport%2B2019%2BPT%2BBank%2BMandiri%2B%28Persero%29%2BTbk_Indonesia.pdf/9fc1fc2f-f52a-6832-2287-3f9a5aabe760?t=1582021057961&amp;version=1.0#page=115">Bank Mandiri 2019 · Riduan’s dated career history, p. 115</a></li>
+                  <li><a href="https://www.bankmandiri.co.id/documents/38265486/38265681/Laporan%2BTahunan%2BMandiri%2B21%2BOktober.pdf/34feb35b-7726-def6-867e-355d52af36aa?t=1698026843973#page=144">Bank Mandiri · Riduan’s career and AXA role, p. 144</a></li>
+                  <li><a href="https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/asuransi/Documents/Pages/buku-direktori-perasuransian-2014/buku-direktori-perasuransian-2014.pdf#page=55">Financial Services Authority (OJK) · 2014 insurance directory, p. 55</a></li>
+                  <li><a href="https://jdih.kemenkeu.go.id/api/download/fulltext/2011/24TAHUN2011UU.htm">BPJS Law 24/2011 · Arts. 25, 52, 59 and 60</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="jenni-to-bpjs" data-direction="bpjs" data-timing="separate">
+          <details class="move">
+            <summary>
+              <time datetime="2014">2014</time>
+              <span class="move-info">
+                <strong>Jenni Wihartini</strong>
+                <span class="route">Inhealth via PT Askes <span aria-hidden="true">→</span><span class="vh">to</span> BPJS Kesehatan</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2009–11</dt>
+                <dd>Head of customer service at Inhealth.</dd>
+                <dt>2011–13</dt>
+                <dd>A branch management position at PT Askes, BPJS Kesehatan’s predecessor.</dd>
+                <dt>2014–22</dt>
+                <dd>After the transition to BPJS, she headed the West Java regional division and later served as deputy director for institutional relations and regulation from 2017 to 2022.</dd>
+              </dl>
+              <p class="finding">The insurer post ended before BPJS began operating. She returned to Inhealth in 2022.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Jenni Wihartini, 2014 </span><span class="ref-count">3</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=114">Inhealth 2025 · Jenni Wihartini’s employment history, p. 114</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=115">Inhealth 2022 · Wihartini’s BPJS and insurer roles, PDF p. 115</a></li>
+                  <li><a href="https://jdih.kemenkeu.go.id/api/download/fulltext/2011/24TAHUN2011UU.htm">BPJS Law 24/2011 · Arts. 25, 52, 59 and 60</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="kemal-imam-santoso" data-direction="bpjs" data-timing="uncertain">
+          <details class="move">
+            <summary>
+              <time datetime="2016-02-23">Feb 2016</time>
+              <span class="move-info">
+                <strong>Kemal Imam Santoso</strong>
+                <span class="route">AXA Mandiri and Reliance <span aria-hidden="true">→</span><span class="vh">to</span> BPJS Kesehatan</span>
+                <span class="timing">Insurer exit date missing</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>Earlier posts</dt>
+                <dd>His career history includes a president commissioner role at AXA Mandiri and the same title at PT Asuransi Reliance Indonesia in 2014–15.</dd>
+                <dt>31 Dec 2015</dt>
+                <dd>A separate insurer, Reliance Life, listed him as an independent commissioner.</dd>
+                <dt>23 Feb 2016</dt>
+                <dd>Sworn in as a BPJS director. His career history lists the finance and investment portfolio.</dd>
+                <dt>31 Dec 2016</dt>
+                <dd>Reliance Life’s next year-end board list omits him.</dd>
+              </dl>
+              <p class="finding">The two annual lists do not establish whether he left Reliance Life before the BPJS appointment.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Kemal Imam Santoso, Feb 2016 </span><span class="ref-count">4</span></summary>
+                <ul role="list">
+                  <li><a href="https://hits.co.id/files/info/attachment/86/HITS_Calon%20Anggota%20Direksi.pdf#page=1">Kemal Imam Santoso · Published career history</a></li>
+                  <li><a href="https://reliance-life.co.id/storage/attachment/AR%202016.pdf#page=121">Reliance Life 2016 · Two year-end board lists, p. 121</a></li>
+                  <li><a href="https://www.setneg.go.id/baca/index/presiden_jokowi_lantik_dewan_pengawas_dan_direksi_bpjs_kesehatan_serta_bpjs_ketenagakerjaan">State Secretariat · BPJS board appointments, February 2016</a></li>
+                  <li><a href="https://setkab.go.id/fahmi-idris-kembali-pimpin-bpjs-kesehatan-agus-susanto-pimpin-bpjs-ketenagakerjaan/">Cabinet Secretariat · Full 2016 BPJS appointments</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="ocke-to-bpjs" data-direction="bpjs" data-timing="uncertain">
+          <details class="move">
+            <summary>
+              <time datetime="2017">2017</time>
+              <span class="move-info">
+                <strong>Ocke Kurniandy</strong>
+                <span class="route">BRI Life <span aria-hidden="true">→</span><span class="vh">to</span> BPJS Kesehatan</span>
+                <span class="timing">Same year · dates unclear</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2008–15</dt>
+                <dd>Actuary at PT Asuransi Bringin Jiwa Sejahtera.</dd>
+                <dt>2015–17</dt>
+                <dd>Head of human resources and training at BRI Life.</dd>
+                <dt>2017–22</dt>
+                <dd>Actuary at BPJS Kesehatan from 2017 to 2020, then deputy director for actuarial affairs until 2022.</dd>
+              </dl>
+              <p class="finding">Jasindo’s 2025 report spells his name Kurniandi and gives only years for the 2017 change. Its management profile and 2024 report use Kurniandy.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Ocke Kurniandy, 2017 </span><span class="ref-count">3</span></summary>
+                <ul role="list">
+                  <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202025%20%20-%20Website.pdf#page=120">Jasindo 2025 · Employment history and concurrent roles, pp. 120–121</a></li>
+                  <li><a href="https://jasindo.co.id/tentang-kami/komisaris_direksi?type=direksi">Jasindo · Ocke Kurniandy’s management profile</a></li>
+                  <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202024.pdf#page=102">Jasindo 2024 · Operations director, p. 102</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="oni-jauhari" data-direction="insurer" data-timing="uncertain">
+          <details class="move">
+            <summary>
+              <time datetime="2019-12-06">Dec 2019</time>
+              <span class="move-info">
+                <strong>Oni Jauhari</strong>
+                <span class="route">BPJS Kesehatan <span aria-hidden="true">→</span><span class="vh">to</span> Inhealth</span>
+                <span class="timing">Same year · dates unclear</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2016–19</dt>
+                <dd>Deputy director for human resources at BPJS Kesehatan.</dd>
+                <dt>6 Dec 2019 – 30 Jun 2022</dt>
+                <dd>Inhealth gives these dates for his term as operations director. Its 2022 profile recorded no Inhealth shares in his name.</dd>
+              </dl>
+              <p class="finding">His last day at BPJS is missing. A common calendar year cannot establish that he held both jobs together.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Oni Jauhari, Dec 2019 </span><span class="ref-count">1</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=113">Inhealth 2022 · Oni Jauhari’s service dates, PDF p. 113</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="ali-ghufron-mukti" data-direction="bpjs" data-timing="apparent">
+          <details class="move">
+            <summary>
+              <time datetime="2021-02-22">Feb 2021</time>
+              <span class="move-info">
+                <strong>Ali Ghufron Mukti</strong>
+                <span class="route">Inhealth <span aria-hidden="true">→</span><span class="vh">to</span> BPJS Kesehatan</span>
+                <span class="timing">Apparent overlap · 22–24 Feb 2021</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>11 Apr 2017</dt>
+                <dd>Became an independent commissioner at Inhealth after a previous role as president commissioner. Inhealth renewed his term in February 2020.</dd>
+                <dt>19 Feb 2021</dt>
+                <dd>The presidential appointment decree took effect. The announcement does not resolve the precise start of his term.</dd>
+                <dt>22 Feb 2021</dt>
+                <dd>Sworn in as president director of BPJS Kesehatan.</dd>
+                <dt>24 Feb 2021</dt>
+                <dd>Inhealth’s effective resignation date, two days after the oath. The date he gave notice is unknown.</dd>
+                <dt>16 Mar 2021</dt>
+                <dd>An Inhealth meeting table still lists him. The entry conflicts with the effective resignation date and cannot establish that he attended.</dd>
+              </dl>
+              <p class="finding">The BPJS law barred concurrent offices for directors. We found no ruling on this transition. Inhealth disclosed no shares in his name and reported commissioner pay as a group.</p>
+              <a class="case-link" href="inhealth-transition.html">Read the investigation into Mukti’s transition →</a>
+              <details class="references">
+                <summary>Sources <span class="vh">for Ali Ghufron Mukti, Feb 2021 </span><span class="ref-count">8</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.bankmandiri.co.id/documents/38265486/38265681/Bank%2BMandiri%2B2017%2BAnnual%2BReport%2B-%2BIndonesia.pdf/7cf15373-9eab-5f22-3dfb-c50e424386a3?t=1531819368446#page=578">Bank Mandiri · Mukti’s earlier roles, p. 578</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar-mandiri-inhealth-2018-lores-5cc1cd021ce19.pdf#page=92">Inhealth 2018 · Independent commissioner appointment, p. 92</a></li>
+                  <li><a href="https://djsn.go.id/pengumuman/menu/pansel-bpjs-kesehatan/pengumuman-panitia-seleksi-dewan-pengawas-dan-dewan-direksi-bpjs-kesehatan">DJSN · Presidential Decree 37/P of 2021</a></li>
+                  <li><a href="https://setkab.go.id/presiden-jokowi-lantik-anggota-dewan-pengawas-direksi-bpjs-kesehatan-bpjs-ketenagakerjaan/">Cabinet Secretariat · Swearing-in, 22 February 2021</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=115">Inhealth 2021 · Mukti’s term and shares, p. 115</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=263">Inhealth 2021 · Shareholder decisions and approval conditions, p. 263</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=283">Inhealth 2021 · March attendance table, p. 283</a></li>
+                  <li><a href="https://jdih.kemenkeu.go.id/api/download/fulltext/2011/24TAHUN2011UU.htm">BPJS Law 24/2011 · Arts. 25, 52, 59 and 60</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="fachmi-idris" data-direction="insurer" data-timing="separate">
+          <details class="move">
+            <summary>
+              <time datetime="2021-04-30">Apr 2021</time>
+              <span class="move-info">
+                <strong>Fachmi Idris</strong>
+                <span class="route">BPJS Kesehatan <span aria-hidden="true">→</span><span class="vh">to</span> Inhealth</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>19 Feb 2021</dt>
+                <dd>The outgoing BPJS board’s term ended. Idris was president director, succeeded by Ali Ghufron Mukti.</dd>
+                <dt>30 Apr 2021</dt>
+                <dd>Inhealth shareholders appointed him independent commissioner, subject to financial regulator approval.</dd>
+                <dt>16 Jan 2023</dt>
+                <dd>His Inhealth term ended. The 2022 profile reported no shares in his name.</dd>
+              </dl>
+              <p class="finding">Inhealth’s appointment decision came after the BPJS term ended.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Fachmi Idris, Apr 2021 </span><span class="ref-count">5</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.antaranews.com/berita/2009979/presiden-angkat-ali-gufron-mukti-jadi-dirut-bpjs-achmad-yurianto-dewas">ANTARA · End of the previous BPJS board’s term, February 2021</a></li>
+                  <li><a href="https://setkab.go.id/fahmi-idris-kembali-pimpin-bpjs-kesehatan-agus-susanto-pimpin-bpjs-ketenagakerjaan/">Cabinet Secretariat · Full 2016 BPJS appointments</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=263">Inhealth 2021 · Shareholder decisions and approval conditions, p. 263</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=109">Inhealth 2022 · Fachmi Idris, PDF p. 109</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar-mandiri-inhealth-2023-6630eb4d3e94c.pdf#page=115">Inhealth 2023 · End of Idris’s term, PDF p. 115</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="prastoeti-soewondo" data-direction="insurer" data-timing="separate">
+          <details class="move">
+            <summary>
+              <time datetime="2021-04-30">Apr 2021</time>
+              <span class="move-info">
+                <strong>Prastoeti Soewondo</strong>
+                <span class="route">BPJS Kesehatan <span aria-hidden="true">→</span><span class="vh">to</span> Inhealth</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2014–16</dt>
+                <dd>Member of the BPJS Kesehatan supervisory board.</dd>
+                <dt>30 Apr 2021</dt>
+                <dd>Inhealth shareholders appointed her independent commissioner, subject to financial regulator approval. Her 2022 profile reported no Inhealth shares.</dd>
+              </dl>
+              <p class="finding">Several years separate the two reported positions.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Prastoeti Soewondo, Apr 2021 </span><span class="ref-count">2</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=108">Inhealth 2022 · Prastoeti Soewondo, PDF p. 108</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=263">Inhealth 2021 · Shareholder decisions and approval conditions, p. 263</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="ocke-to-jasindo" data-direction="insurer" data-timing="dual">
+          <details class="move">
+            <summary>
+              <time datetime="2022-11-16">Nov 2022</time>
+              <span class="move-info">
+                <strong>Ocke Kurniandy</strong>
+                <span class="route">BPJS Kesehatan <span aria-hidden="true">→</span><span class="vh">to</span> Jasindo</span>
+                <span class="timing">Two insurer roles from 2023</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2020–22</dt>
+                <dd>Deputy director for actuarial affairs at BPJS Kesehatan. His exact departure date is unavailable.</dd>
+                <dt>16 Nov 2022</dt>
+                <dd>Appointed operations director of PT Asuransi Jasa Indonesia (Jasindo).</dd>
+                <dt>From 2023</dt>
+                <dd>Jasindo also lists him as a commissioner at PT Asuransi Jasindo Syariah. Both insurer roles appear in its concurrent positions disclosures.</dd>
+                <dt>From Sep 2024</dt>
+                <dd>Also acting finance and investment director within Jasindo, according to its 2024 and 2025 reports.</dd>
+              </dl>
+              <p class="finding">Jasindo documents concurrent roles at two insurers. These filings do not show that the BPJS role continued at the same time.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Ocke Kurniandy, Nov 2022 </span><span class="ref-count">4</span></summary>
+                <ul role="list">
+                  <li><a href="https://jasindo.co.id/tentang-kami/komisaris_direksi?type=direksi">Jasindo · Ocke Kurniandy’s management profile</a></li>
+                  <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202024.pdf#page=102">Jasindo 2024 · Operations director, p. 102</a></li>
+                  <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202024.pdf#page=325">Jasindo 2024 · Concurrent offices, p. 325</a></li>
+                  <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202025%20%20-%20Website.pdf#page=120">Jasindo 2025 · Employment history and concurrent roles, pp. 120–121</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+        <li id="jenni-to-inhealth" data-direction="insurer" data-timing="uncertain">
+          <details class="move">
+            <summary>
+              <time datetime="2022-11">Nov 2022</time>
+              <span class="move-info">
+                <strong>Jenni Wihartini</strong>
+                <span class="route">BPJS Kesehatan <span aria-hidden="true">→</span><span class="vh">to</span> Inhealth</span>
+                <span class="timing">Same year · dates unclear</span>
+              </span>
+            </summary>
+            <div class="move-record">
+              <dl>
+                <dt>2017–22</dt>
+                <dd>BPJS deputy director for institutional relations and regulation. The profile gives no final day.</dd>
+                <dt>By 17 Nov 2022</dt>
+                <dd>An Inhealth meeting record lists her in a senior executive role in operations. This predates her board appointment.</dd>
+                <dt>Jan 2023</dt>
+                <dd>She became Inhealth’s operations director. The 2022 report gives 16 January. The 2025 profile gives 24 January and cites the 16 January shareholder decision.</dd>
+              </dl>
+              <p class="finding">The first insurer record and the last BPJS year both fall in 2022. We could not establish whether she held both posts at once.</p>
+              <details class="references">
+                <summary>Sources <span class="vh">for Jenni Wihartini, Nov 2022 </span><span class="ref-count">4</span></summary>
+                <ul role="list">
+                  <li><a href="https://www.inhealth.co.id/id/about">Inhealth · Management profiles</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=115">Inhealth 2022 · Wihartini’s BPJS and insurer roles, PDF p. 115</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=309">Inhealth 2022 · 17 November meeting and operations role, PDF p. 309</a></li>
+                  <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=114">Inhealth 2025 · Jenni Wihartini’s employment history, p. 114</a></li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ol>
+      <p class="career-method">The date marks the move or the first dated record we could verify. Some moves include an intervening employer.
+        A shared year alone does not establish overlap. A commissioner oversees
+        management and a director runs operations. Neither title establishes share ownership.</p>
+    </section>
     <p>BPJS also works with private insurers to coordinate benefits for people with two kinds of coverage.
       In October 2026 it signed agreements with 18 supplemental insurers.
       These agreements concern who pays a claim. They do not establish a personal financial interest.</p>
     <details class="references">
-      <summary>Sources <span class="vh">for Who moved between BPJS and insurance companies? </span><span class="ref-count">17</span></summary>
+      <summary>Sources <span class="vh">for benefit coordination </span><span class="ref-count">1</span></summary>
       <ul role="list">
-        <li><a href="https://www.bankmandiri.co.id/documents/38265486/38265681/Bank%2BMandiri%2B2017%2BAnnual%2BReport%2B-%2BIndonesia.pdf/7cf15373-9eab-5f22-3dfb-c50e424386a3?t=1531819368446#page=578">Bank Mandiri · Mukti’s previous posts, p. 578</a></li>
-        <li><a href="https://setkab.go.id/presiden-jokowi-lantik-anggota-dewan-pengawas-direksi-bpjs-kesehatan-bpjs-ketenagakerjaan/">Cabinet Secretariat · Mukti’s swearing-in</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_mi_2021-compressed-2-630645cad3c52.pdf#page=263">Inhealth · Mukti’s resignation, p. 263</a></li>
-        <li><a href="https://hits.co.id/files/info/attachment/86/HITS_Calon%20Anggota%20Direksi.pdf#page=1">Kemal Imam Santoso · Career history</a></li>
-        <li><a href="https://reliance-life.co.id/storage/attachment/AR%202016.pdf#page=121">Reliance Life · 2015 board, p. 121</a></li>
-        <li><a href="https://www.setneg.go.id/baca/index/presiden_jokowi_lantik_dewan_pengawas_dan_direksi_bpjs_kesehatan_serta_bpjs_ketenagakerjaan">State Secretariat · 2016 BPJS appointments</a></li>
-        <li><a href="https://www.antaranews.com/berita/2009979/presiden-angkat-ali-gufron-mukti-jadi-dirut-bpjs-achmad-yurianto-dewas">ANTARA · Change of leadership, February 2021</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/ar-mandiri-inhealth-2023-6630eb4d3e94c.pdf#page=115">Inhealth · End of Fachmi Idris’s term</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=109">Inhealth · Fachmi Idris’s profile, printed p. 107</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=108">Inhealth · Prastoeti Soewondo’s profile</a></li>
-        <li><a href="https://jasindo.co.id/tentang-kami/komisaris_direksi?type=direksi">Jasindo · Ocke Kurniandy’s biography</a></li>
-        <li><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Annual%20Report%20Asuransi%20Jasindo%20Tahun%202024.pdf#page=102">Jasindo · 2024 report, p. 102</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=113">Inhealth · Oni Jauhari’s profile</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=114">Inhealth · Jenni Wihartini’s earlier roles</a></li>
-        <li><a href="https://www.inhealth.co.id/id/about">Inhealth · Jenni Wihartini’s management profile</a></li>
-        <li><a href="https://www.inhealth.co.id/api/cms/preview/layout-ar-mandiri-inhealth-2022-0906s-6489456c503a9.pdf#page=115">Inhealth · Operations director appointment</a></li>
-        <li><a href="https://www.antaranews.com/berita/5775049/bpjs-kesehatan-kerja-sama-dengan-18-akt-perkuat-perlindungan-peserta">ANTARA · Agreements with supplemental insurers</a></li>
+        <li><a href="https://www.antaranews.com/berita/5775049/bpjs-kesehatan-kerja-sama-dengan-18-akt-perkuat-perlindungan-peserta">ANTARA · Coordination agreements with 18 insurers</a></li>
       </ul>
     </details>
 
