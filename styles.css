@@ -507,7 +507,8 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
 
 
 /* Hospital notices, sources and report */
-.rail-news { font-size: var(--step--1); font-weight: 600; }
+.rail-news { display: flex; flex-direction: column; gap: .7rem; font-size: var(--step--1); font-weight: 600;
+  padding-block-start: 1rem; border-top: 1px solid var(--rule-hard); }
 .front-news { margin: 1.65rem 0 0; display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0;
   border-block: 1px solid var(--rule-hard); font-size: var(--step--1); font-weight: 600; }
 .front-news time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
@@ -532,8 +533,41 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .report { max-width: 64rem; margin-inline: auto; padding-top: 1.6rem; }
 .report-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between;
   padding-bottom: 1.3rem; border-bottom: 1px solid var(--rule-hard);
-  margin-bottom: clamp(2rem, 5vw, 4rem); font-weight: 600; font-size: var(--step--1); }
+  margin-bottom: 1rem; font-weight: 600; font-size: var(--step--1); }
 .report .theme { margin: 0; }
+.report-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .5rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem); font-size: var(--step--1); font-weight: 600; }
+.report-links [aria-current="page"] { color: var(--ink); text-decoration: none; }
+.report .network-note h2 { margin-top: 0; font-size: var(--step-1); }
+.report .jump-links, .report .chart-source { font-size: var(--step--1); }
+.report .back-home { border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1rem; }
+.report .case-list { padding: 0; list-style: none; max-width: 68ch; }
+.case-list li { border-block-start: 1px solid var(--rule); padding-block: 1rem; color: var(--ink-soft); }
+.case-list li strong { display: block; margin-bottom: .35rem; }
+.distribution { margin: 1.5rem 0; max-width: 41rem; break-inside: avoid; font-variant-numeric: tabular-nums; }
+.distribution figcaption { display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: .25rem .8rem; font-weight: 650; }
+.distribution figcaption span { font-weight: 400; font-size: var(--step--1); color: var(--ink-soft); }
+.breakdown { margin-block: .75rem; height: 1.45rem; display: flex; }
+.breakdown span, .distribution li span:first-child::before { background-color: var(--accent); }
+.breakdown span:nth-child(2), .distribution li:nth-child(2) span:first-child::before {
+  background-color: var(--warn);
+  background-image: repeating-linear-gradient(125deg, transparent 0 4px, var(--paper) 4px 5px);
+}
+.breakdown span:last-child, .distribution li:last-child span:first-child::before { background-color: var(--ink-faint); }
+.distribution ul { list-style: none; padding: 0; margin: 0; }
+.distribution li { display: grid; grid-template-columns: 1fr 5em 8em; align-items: baseline; text-align: right;
+  padding-block: .4rem; font-size: var(--step--1); color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.distribution li span:first-child { display: flex; gap: .5rem; text-align: left; align-items: baseline; }
+.distribution li span:first-child::before { content: ""; flex: none; width: .72rem; height: .72rem; }
+.distribution b { color: var(--ink); }
+@media (max-width: 32rem) {
+  .report-links { gap: .5rem 1rem; }
+  .distribution li { grid-template-columns: 1fr auto; gap: 0 .5rem; }
+  .distribution li span:last-child { grid-column: 2; }
+  .distribution li span:first-child { grid-row: span 2; align-self: center; }
+  .distribution figcaption span { flex-basis: 100%; }
+}
 .report article > p, .report details { max-width: 68ch; }
 .report h1 { max-width: 22ch; text-wrap: balance; }
 .report h2 { font-size: var(--step-2); margin-top: 2.3rem; text-wrap: balance; }
@@ -553,9 +587,9 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 @media (max-width: 60rem) {
   .rail { gap: .85rem 1rem; }
   .rail-head span { letter-spacing: .025em; }
+  .rail .rail-news { flex-direction: row; flex-wrap: wrap; order: 4; gap: .5rem 1.2rem; padding-top: .8rem; }
 }
 @media screen and (max-width: 46rem) {
-  .rail-news { order: 4; }
   .front-news { flex-direction: column; gap: .25rem; }
   .htable thead, .comparison thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .htable, .htable tbody, .comparison, .comparison tbody { display: block; }

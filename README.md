@@ -1,6 +1,6 @@
 # BPJS
 
-[Open the Bali patient guide](https://arthur-freedom.github.io/BPJS/) · [Siloam Bali and hospital changes](https://arthur-freedom.github.io/BPJS/siloam-bali.html)
+[Open the Bali patient guide](https://arthur-freedom.github.io/BPJS/) · [Siloam Bali and hospital changes](https://arthur-freedom.github.io/BPJS/siloam-bali.html) · [Coverage and payments](https://arthur-freedom.github.io/BPJS/coverage.html) · [Oversight and insurers](https://arthur-freedom.github.io/BPJS/oversight.html)
 
 An independent English-language guide to JKN referrals in Bali. It includes Indonesian phrases for clinic visits, a referral date checker and a searchable hospital directory. This is an unofficial reference. Confirm coverage with BPJS Kesehatan on 165.
 
@@ -15,10 +15,13 @@ Open `index.html` directly or run `python -m http.server 8000 --bind 127.0.0.1` 
 - The [hospital snapshot](data/bpjs-registry.json) covers all nine regions of Bali on **2 November 2026**. The table has 82 selected facilities, including 70 listed without an UGD flag, two flagged UGD, nine absent and one historical first-level record from 26 July. A missing entry or an emergency department flag alone does not establish current contract terms.
 - On **21 December 2026**, individual [Aplicares searches](https://faskes.bpjs-kesehatan.go.id/aplicares/#/data-faskes) verified Siloam Bali, Murni Teguh Tuban, the three listed Kasih Ibu branches, BaliMed Denpasar, Giri Asih, Hermina Badung and Famili Husada. Giri Asih had both 0227R018 (UGD) and 0227R020. The December checks supplement the earlier snapshot. A full refresh could not be completed.
 - The [hospital report](siloam-bali.html) separates contract announcements from directory listings. Its comparison gives the date, location and source for each change. For Siloam Bali see the [November notice](https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif) and [December follow-up](https://www.nusabali.com/berita/238806/dua-rs-baru-gabung-kerjasama-bpjs-denpasar-satu-tak-perpanjang). Check for a renewal or a revised handover plan before changing the effective date.
+- [Emergency rights](siloam-bali.html#emergency) distinguish every hospital’s duty to treat from the criteria for JKN payment and transfer. See [Health Law 17/2023, art. 174](https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76) and Perpres 117/2026, arts. 49, 57, 68, 74 and 84.
+- [Coverage and payments](coverage.html) keeps dated enrollment figures separate from active status and continuous on-time payment. Each distribution uses raw counts for bar widths. When updating, verify the sum, denominator, labels, dates and displayed percentages against one source for each bar.
+- [Oversight and insurers](oversight.html) compares the February 2026 appointment list with four insurers’ disclosures. Check for new appointments and updated disclosures before extending that conclusion. Distinguish past employment, company stakes, suspected fraud, contract action and final judgments.
 
 ## Maintenance
 
-`data.js` contains hospital records, guided paths, common claims and policy dates. `app.js` renders the interactive guide. Both pages use `theme.js` and `styles.css`. The only preference saved by the site is the selected theme. Guided outcomes use URL fragments, so check the URL before sharing a link.
+`data.js` contains hospital records, guided paths, common claims and policy dates. `app.js` renders the interactive guide. All four pages use `theme.js` and `styles.css`. The only preference saved by the site is the selected theme. Guided outcomes use URL fragments, so check the URL before sharing a link.
 
 Run these checks with Node.js 20 or newer.
 

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKN enrollment, active membership and arrears · BPJS</title>
+<meta name="description" content="How many residents have JKN, who pays, and how many self-paying members are inactive due to arrears? Dated figures for Bali and Indonesia.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="theme.js"></script>
+</head>
+<body>
+<main class="report">
+  <header class="report-head">
+    <a href="index.html">← BPJS · Bali patient guide</a>
+    <button class="theme" id="theme" type="button"><span data-when="light">Dark</span><span data-when="dark">Light</span></button>
+  </header>
+
+  <nav class="report-links" aria-label="BPJS reports"><a href="siloam-bali.html">Hospital changes</a> <a href="coverage.html" aria-current="page">Coverage and payments</a> <a href="oversight.html">Oversight and insurers</a></nav>
+  <article>
+    <p class="kicker">Coverage and payments · Checked 21 December 2026 · Unofficial</p>
+    <h1>Who has <span class="ink-accent">active coverage?</span></h1>
+    <p class="lede">On 1 December 2026, <strong>98.73% of Indonesia’s population</strong> was enrolled in JKN.
+      That’s 286,427,502 people. <a href="https://radarbanyumas.disway.id/purwokerto/read/158944/purbalingga-dan-banyumas-raih-uhc-prioritas-pastikan-warga-terlindungi-program-jkn">BPJS’s enrollment announcement</a> gave no matching
+      figure for active members or people who paid on time every month.</p>
+
+    <p id="member"><strong>A JKN member</strong> is someone enrolled in <em lang="id">Jaminan Kesehatan Nasional</em>,
+      Indonesia’s national health insurance program, run by BPJS Kesehatan. An <strong>active member</strong>
+      has coverage in force. An inactive member is still registered, but coverage is suspended.
+      <a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=9">BPJS membership guide</a></p>
+
+    <h2>How many people pay regularly?</h2>
+    <p>We couldn’t verify a national percentage for people who pay every month by the due date.
+      Some members pay directly, employers handle payroll contributions and the government covers others.
+      A member who caught up after missing payments can be active again.
+      <a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=61">BPJS guide to contributions</a></p>
+    <p>The closest available measure for people who pay their own contributions is the
+      <strong>self-paying worker group</strong> (<em lang="id">PBPU Mandiri</em>). On 31 December 2025,
+      about 53 in every 100 members in that group were active and about 42 were inactive because of overdue payments.</p>
+
+    <h2 id="breakdown">Where arrears show up</h2>
+    <p>Both charts use the same national snapshot from <strong>31 December 2025</strong>.
+      The first group is a subset of the second. Each bar adds up to all members of that group.</p>
+    <figure class="distribution">
+      <figcaption>Self-paying workers and their families <span>32,989,180 people</span></figcaption>
+      <div class="breakdown" aria-hidden="true"><span style="flex-grow:17568049"></span><span style="flex-grow:13744397"></span><span style="flex-grow:1676734"></span></div>
+      <ul role="list">
+        <li><span>Active</span><b>53.25%</b><span>17,568,049</span></li>
+        <li><span>Inactive due to arrears</span><b>41.66%</b><span>13,744,397</span></li>
+        <li><span>Inactive after status changes</span><b>5.08%</b><span>1,676,734</span></li>
+      </ul>
+    </figure>
+    <figure class="distribution">
+      <figcaption>All JKN members in Indonesia <span>282,739,458 people</span></figcaption>
+      <div class="breakdown" aria-hidden="true"><span style="flex-grow:233522932"></span><span style="flex-grow:13917830"></span><span style="flex-grow:35298696"></span></div>
+      <ul role="list">
+        <li><span>Active</span><b>82.59%</b><span>233,522,932</span></li>
+        <li><span>Inactive due to arrears</span><b>4.92%</b><span>13,917,830</span></li>
+        <li><span>Inactive after status changes</span><b>12.48%</b><span>35,298,696</span></li>
+      </ul>
+    </figure>
+    <p>At that date, 98.1% of Indonesia’s residents were enrolled and <strong>81.0% of residents</strong>
+      had active coverage. The chart gives 82.59% because it counts only people already enrolled.</p>
+    <p class="chart-source"><a href="https://sismonev.djsn.go.id/dokumen/kesehatan/laporan-bulanan/Monthly_Report_JKN_12_2025.pdf#page=1">National Social Security Council (DJSN), December 2025, p. 1</a>. Percentages use the published counts and may differ slightly from 100% after rounding.
+      DJSN’s 99.49% contribution collection rate measures money collected. It can’t tell us how many people paid on time.</p>
+
+    <h2>Why can membership become inactive?</h2>
+    <p>In an <a href="https://www.antaranews.com/berita/5517628/58-juta-peserta-nonaktif-bpjs-terus-perkuat-validitas-data-jkn">8 April 2026 briefing to parliament</a>,
+      BPJS attributed 13.48 million of 58.32 million inactive memberships to unpaid contributions
+      (<strong>23.1% of inactive members</strong>). It attributed the other 44.84 million to deactivations
+      in government-funded groups. A change in subsidy eligibility can interrupt coverage even when a family owes nothing.</p>
+
+    <h2 id="bali">What about Bali?</h2>
+    <p>In April 2026, <strong>99.81%</strong> of Bali residents were enrolled and <strong>89.22%</strong> had active JKN coverage.
+      The figures include 466,247 enrolled residents whose coverage was inactive. The local release did not break down the reasons.</p>
+    <figure class="distribution">
+      <figcaption>Bali residents · April 2026 <span>4,404,281 people</span></figcaption>
+      <div class="breakdown" aria-hidden="true"><span style="flex-grow:3929447"></span><span style="flex-grow:466247"></span><span style="flex-grow:8587"></span></div>
+      <ul role="list">
+        <li><span>Active JKN</span><b>89.22%</b><span>3,929,447</span></li>
+        <li><span>Enrolled but inactive</span><b>10.59%</b><span>466,247</span></li>
+        <li><span>Outside JKN</span><b>0.19%</b><span>8,587</span></li>
+      </ul>
+    </figure>
+    <p class="chart-source"><a href="https://bali.antaranews.com/berita/408761/bpjs-kesehatan-buka-layanan-daring-dan-tatap-muka-program-rencana-pembayaran-bertahap">BPJS Denpasar figures reported by ANTARA Bali</a>.
+      The total enrolled was 4,395,694. This chart includes all residents, even those outside JKN.</p>
+
+    <aside class="network-note">
+      <h3>Check your own status</h3>
+      <p>Before planned care, check <em lang="id">Info Peserta</em> in Mobile JKN or call <a href="tel:165">BPJS 165</a>.
+        Ask what caused any suspension. For unpaid contributions, ask whether the
+        <a href="https://bali.antaranews.com/berita/408761/bpjs-kesehatan-buka-layanan-daring-dan-tatap-muka-program-rencana-pembayaran-bertahap">REHAB installment plan</a> applies and when coverage will resume.</p>
+      <a href="siloam-bali.html#emergency">What to do in an emergency, including at a non-partner hospital →</a>
+    </aside>
+    <p class="back-home"><a href="index.html">Return to the Bali patient guide →</a></p>
+  </article>
+</main>
+</body>
+</html>

@@ -185,9 +185,9 @@ const NODES = {
     title: 'Call 119 or go to the nearest IGD now.',
     lede: 'No referral is needed for emergency care. Do not delay treatment to find a BPJS partner or collect paperwork.',
     steps: [
-      'Tell staff what is happening. Show your ID or JKN card when you can.',
-      'For active members, JKN covers qualifying emergency care even outside the network. The treating doctor assesses the emergency.',
-      'At a non-partner facility, expect transfer to a partner once the emergency has passed and moving is safe. Ask about costs before declining transfer.',
+      'Tell staff what is happening. A hospital cannot turn away an emergency patient, demand a deposit first or delay care for paperwork. Show your ID or JKN card when you can.',
+      'The treating doctor assesses the emergency. For active members, the hospital bills BPJS directly for covered emergency treatment, even outside the network.',
+      'At a non-partner facility, expect transfer to a partner once the emergency has passed and moving is safe. If you decline, JKN won’t cover your subsequent stay there.',
     ],
   },
 
