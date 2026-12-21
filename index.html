@@ -6,6 +6,7 @@
 <title>BPJS · Bali referrals, JKN coverage and oversight</title>
 <meta name="description" content="An independent guide to JKN referrals in Bali. Check referral dates, look up hospitals, and plan ongoing care after a BPJS network change.">
 <script defer src="theme.js"></script>
+<script defer src="navigation.js"></script>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏥</text></svg>">
 </head>
@@ -15,18 +16,18 @@
 
 <div class="shell">
 
-  <!-- ─────────── rail ─────────── -->
-  <aside class="rail">
-    <div class="rail-head">
+  <aside class="rail" id="site-menu">
+    <a class="rail-head" href="index.html" aria-label="BPJS · Bali patient guide">
       <span class="mark" aria-hidden="true"></span>
-      <div>
-        <strong>BPJS</strong>
-        <span>Bali guide · unofficial</span>
-      </div>
-    </div>
-
-    <nav aria-label="Sections">
-      <ol class="toc" role="list">
+      <div><strong>BPJS</strong><span>Bali patient guide</span></div>
+    </a>
+    <button class="theme" id="theme" type="button">
+      <span data-when="light">Dark</span><span data-when="dark">Light</span>
+    </button>
+    <nav aria-label="Patient guide" class="page-menu">
+      <details open>
+        <summary>Patient guide</summary>
+        <ol class="toc" role="list">
         <li><a href="#decide" class="active" aria-current="true">Plan your visit</a></li>
         <li><a href="#calc">Check referral dates</a></li>
         <li><a href="#hospitals">Hospital lookup</a></li>
@@ -35,16 +36,19 @@
         <li><a href="#changes">Policy changes</a></li>
         <li><a href="#sources">Sources</a></li>
       </ol>
+      </details>
     </nav>
-
-    <nav class="rail-news" aria-label="BPJS reports">
-      <a href="siloam-bali.html">Hospital changes ↗</a>
-      <a href="coverage.html">Coverage and payments ↗</a>
-      <a href="oversight.html">Oversight and insurers ↗</a>
+    <nav aria-label="BPJS reports" class="rail-news">
+      <details open>
+        <summary>Reports</summary>
+        <div class="report-choices">
+          <a href="siloam-bali.html">Hospital changes</a>
+          <a href="coverage.html">Coverage and payments</a>
+          <a href="oversight.html">Oversight and insurers</a>
+          <a href="inhealth-transition.html">Mukti and Inhealth</a>
+        </div>
+      </details>
     </nav>
-    <button class="theme" id="theme" type="button">
-      <span data-when="light">Dark</span><span data-when="dark">Light</span>
-    </button>
   </aside>
 
   <!-- ─────────── main ─────────── -->
@@ -64,7 +68,7 @@
       <h1>Using <span class="ink-accent">BPJS</span> in Bali</h1>
       <p class="lede">Find the right referral, check a follow-up date or see which hospitals appear in the BPJS directory.</p>
       <p class="front-news"><time datetime="2027-01-01">1 Jan 2027</time>
-        <a href="siloam-bali.html">Siloam Bali plans to leave the network. Where can you continue care?</a></p>
+        <a href="siloam-bali.html">Siloam Bali plans to leave BPJS. Find out where to continue care →</a></p>
       <p class="disclaim">Independent guide to Jaminan Kesehatan Nasional (JKN). Confirm planned care with
         <a href="tel:165">BPJS 165</a>. In a medical emergency, call <a href="tel:119">119</a>
         or go to the nearest emergency department. <a href="siloam-bali.html#emergency">Emergency rights outside the network</a></p>
@@ -256,16 +260,51 @@
         <span class="num">07</span>
         <h2>Sources</h2>
       </div>
-      <ul class="srcs" role="list">
-        <li><span class="when">Dec 2026</span><span class="what"><a href="https://puskesmas-borobudur.magelangkab.go.id/home/detail/perpres-nomor-117-tahun-2026-tentang-jaminan-kesehatan/54">Perpres 117/2026, government publication</a> · <a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Full text</a>. Articles 57–58 cover referrals, 68 and 74 emergencies, 132 and 136–137 timing.</span></li>
-        <li><span class="when">Dec 2026</span><span class="what"><a href="siloam-bali.html">Hospital changes and supporting reports</a> · <a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">Siloam notice</a> · <a href="https://www.nusabali.com/berita/238806/dua-rs-baru-gabung-kerjasama-bpjs-denpasar-satu-tak-perpanjang">Denpasar follow-up</a></span></li>
-        <li><span class="when">Directory</span><span class="what"><a href="https://faskes.bpjs-kesehatan.go.id/aplicares/#/data-faskes">BPJS Aplicares</a> · <a href="data/bpjs-registry.json">2 Nov snapshot</a> · <a href="https://sirs.kemkes.go.id/fo/home/rekap_rs_all?id=0">Ministry of Health hospital profiles</a></span></li>
-        <li><span class="when">Follow-up</span><span class="what"><a href="https://infopublik.id/kategori/nasional-sosial-budaya/974123/surat-kontrol-berikan-kepastian-jadwal-pelayanan-bagi-pasien-jkn">BPJS on return visits</a> · <a href="https://megapolitan.antaranews.com/berita/569828/bpjs-kesehatan-ingatkan-surat-kontrol-jamin-kesinambungan-layanan">December update on issuing letters</a> · <a href="https://rri.co.id/madiun/kesehatan/2528278/permudah-akses-pasien-bpjs-kesehatan-jelaskan-aturan-main-surat-kontrol-dan-rujuk">June guidance on 90 days</a></span></li>
-        <li><span class="when">Reports</span><span class="what"><a href="coverage.html">Membership and payment data</a> · <a href="oversight.html">Insurer disclosures</a> · <a href="oversight.html#cases">Fraud and corruption records</a></span></li>
-        <li><span class="when">Rights</span><span class="what"><a href="https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76">Health Law 17/2023, art. 174</a> · <a href="siloam-bali.html#emergency">Coverage and transfer rules after an emergency</a></span></li>
-        <li><span class="when">Patients</span><span class="what"><a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=78">BPJS guide, pp. 71–78</a> · <a href="https://www.kemkes.go.id/id/layanan/psc-119">Emergency response 119</a> · <a href="https://bpjs-kesehatan.go.id/user-manual-mobile-jkn/mobilejkn/antreanfkrtl.html">Mobile JKN booking</a></span></li>
-        <li><span class="when">Referrals</span><span class="what"><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2024permenkes016.pdf">Permenkes 16/2024 on referral decisions</a> · <a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf">Permenkes 6/2026 on hospital services</a></span></li>
+      <p class="disclaim">Choose a topic to check the guidance. In Perpres 117/2026, articles 57–58 cover
+        referrals, 68 and 74 cover emergencies, and 132 and 136–137 cover timing.</p>
+    <details class="references">
+      <summary>Referrals and hospital rules <span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://puskesmas-borobudur.magelangkab.go.id/home/detail/perpres-nomor-117-tahun-2026-tentang-jaminan-kesehatan/54">Perpres 117/2026, government publication</a></li>
+        <li><a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Full text · Perpres 117/2026</a></li>
+        <li><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2024permenkes016.pdf">Permenkes 16/2024 on referral decisions</a></li>
+        <li><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf">Permenkes 6/2026 on hospital services</a></li>
       </ul>
+    </details>
+    <details class="references">
+      <summary>Emergency care and billing <span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76">Health Law 17/2023, art. 174</a></li>
+        <li><a href="siloam-bali.html#emergency">Coverage and transfer rules after an emergency</a></li>
+        <li><a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=78">BPJS · Patient guide, pp. 71–78</a></li>
+        <li><a href="https://www.kemkes.go.id/id/layanan/psc-119">Emergency response 119</a></li>
+      </ul>
+    </details>
+    <details class="references">
+      <summary>Follow-up visits and booking <span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://infopublik.id/kategori/nasional-sosial-budaya/974123/surat-kontrol-berikan-kepastian-jadwal-pelayanan-bagi-pasien-jkn">BPJS on return visits</a></li>
+        <li><a href="https://megapolitan.antaranews.com/berita/569828/bpjs-kesehatan-ingatkan-surat-kontrol-jamin-kesinambungan-layanan">December update on issuing letters</a></li>
+        <li><a href="https://rri.co.id/madiun/kesehatan/2528278/permudah-akses-pasien-bpjs-kesehatan-jelaskan-aturan-main-surat-kontrol-dan-rujuk">June guidance on 90 days</a></li>
+        <li><a href="https://bpjs-kesehatan.go.id/user-manual-mobile-jkn/mobilejkn/antreanfkrtl.html">Mobile JKN booking</a></li>
+      </ul>
+    </details>
+    <details class="references">
+      <summary>Hospital directory <span class="ref-count">3</span></summary>
+      <ul role="list">
+        <li><a href="https://faskes.bpjs-kesehatan.go.id/aplicares/#/data-faskes">BPJS Aplicares</a></li>
+        <li><a href="data/bpjs-registry.json">Bali hospital directory · 2 November snapshot</a></li>
+        <li><a href="https://sirs.kemkes.go.id/fo/home/rekap_rs_all?id=0">Ministry of Health hospital profiles</a></li>
+      </ul>
+    </details>
+    <details class="references">
+      <summary>Siloam Bali and transfers <span class="ref-count">3</span></summary>
+      <ul role="list">
+        <li><a href="siloam-bali.html">Siloam Bali · Patient transfer guide</a></li>
+        <li><a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">Siloam notice</a></li>
+        <li><a href="https://www.nusabali.com/berita/238806/dua-rs-baru-gabung-kerjasama-bpjs-denpasar-satu-tak-perpanjang">Denpasar follow-up</a></li>
+      </ul>
+    </details>
       <p class="disclaim last">Unofficial information for patients, reviewed 21 December 2026.
         Your care team and BPJS determine the route for your visit. For help with coverage or a disputed charge, call BPJS 165.</p>
     </section>

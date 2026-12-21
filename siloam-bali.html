@@ -7,15 +7,49 @@
 <meta name="description" content="What Siloam Bali announced, how to arrange ongoing BPJS care, and which other hospital changes have been confirmed.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="theme.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="charts.js"></script>
 </head>
 <body>
-<main class="report">
-  <header class="report-head">
-    <a href="index.html#hospitals">← BPJS · Bali hospital lookup</a>
-    <button class="theme" id="theme" type="button"><span data-when="light">Dark</span><span data-when="dark">Light</span></button>
-  </header>
-
-  <nav class="report-links" aria-label="BPJS reports"><a href="siloam-bali.html" aria-current="page">Hospital changes</a> <a href="coverage.html">Coverage and payments</a> <a href="oversight.html">Oversight and insurers</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail" id="site-menu">
+    <a class="rail-head" href="index.html" aria-label="BPJS · Bali patient guide">
+      <span class="mark" aria-hidden="true"></span>
+      <div><strong>BPJS</strong><span>Bali patient guide</span></div>
+    </a>
+    <button class="theme" id="theme" type="button">
+      <span data-when="light">Dark</span><span data-when="dark">Light</span>
+    </button>
+    <nav aria-label="On this page" class="page-menu">
+      <details open>
+        <summary>On this page</summary>
+        <ol class="toc" role="list">
+          <li><a href="#transfer">Continuing care</a></li>
+          <li><a href="#emergency">Emergency rights</a></li>
+          <li><a href="#reason">Why Siloam is leaving</a></li>
+          <li><a href="#accounts">Bali hospital accounts</a></li>
+          <li><a href="#claims">How claims are checked</a></li>
+          <li><a href="#payers">Group revenue</a></li>
+          <li><a href="#delays">Payment delays</a></li>
+          <li><a href="#national">National finances</a></li>
+          <li><a href="#comparison">Other hospitals</a></li>
+        </ol>
+      </details>
+    </nav>
+    <nav aria-label="BPJS reports" class="rail-news">
+      <details open>
+        <summary>Reports</summary>
+        <div class="report-choices">
+          <a href="siloam-bali.html" aria-current="page">Hospital changes</a>
+          <a href="coverage.html">Coverage and payments</a>
+          <a href="oversight.html">Oversight and insurers</a>
+          <a href="inhealth-transition.html">Mukti and Inhealth</a>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <main id="main" class="report">
   <article>
     <p class="kicker">Hospital changes · Checked 21 December 2026 · Unofficial</p>
     <h1>What changes for patients at <span class="ink-accent">Siloam Bali?</span></h1>
@@ -23,10 +57,8 @@
       <strong>1 January 2027</strong>. If you have a planned visit from that date, ask the hospital
       to confirm your next provider before you travel.</p>
 
-    <p class="jump-links"><a href="#emergency">Emergency rights</a> · <a href="#accounts">Bali accounts</a> · <a href="#claims">Claims and payments</a> · <a href="#comparison">Other hospitals</a></p>
-
-    <h2>Where to continue care</h2>
-    <p>The <a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">hospital’s posted notice, reported by NusaBali</a>,
+    <h2 id="transfer">Where to continue care</h2>
+    <p>The hospital’s posted notice, reported by NusaBali,
       describes two routes. If your condition is stable, the team plans to refer you back to primary care
       (<em lang="id">rujuk balik</em>). If you still need specialist treatment, ask Siloam’s BPJS desk
       to confirm the receiving hospital, referral and appointment date.</p>
@@ -34,15 +66,20 @@
       Confirm the specific branch and specialty with your referring clinic or <strong>BPJS 165</strong>.
       <a href="https://faskes.bpjs-kesehatan.go.id/aplicares/#/data-faskes">Aplicares</a> still listed Siloam Bali (0227R005) on 21 December.
       A December listing cannot confirm a January appointment.</p>
+    <details class="references">
+      <summary>Sources <span class="vh">for Where to continue care </span><span class="ref-count">1</span></summary>
+      <ul role="list">
+        <li><a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">NusaBali · Siloam’s notice and transfer options</a></li>
+      </ul>
+    </details>
+
     <aside class="network-note" id="emergency">
       <h2>Can Siloam refuse an emergency patient?</h2>
       <p><strong>No. If you think it’s an emergency, call <a href="tel:119">119</a> or go straight to the nearest emergency department (IGD).</strong>
         Don’t wait for a referral or a coverage check.</p>
       <p><strong>Duty to treat.</strong> Even after a network exit, Siloam must give emergency care within its capabilities.
         It cannot turn you away because you use BPJS, demand a deposit first or delay treatment for paperwork.
-        That duty applies regardless of insurance status.
-        <a href="https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76">Health Law 17/2023, art. 174</a> ·
-        <a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf#page=16">Hospital rules, art. 36</a></p>
+        That duty applies regardless of insurance status.</p>
       <p><strong>Who pays?</strong> For an <a href="coverage.html#member">active JKN member</a>, the hospital bills BPJS directly for covered
         emergency treatment, even outside the network. No referral is required. The treating doctor decides
         whether the emergency criteria are met. If the visit is classed as non-emergency, out-of-network
@@ -51,29 +88,46 @@
         a non-partner hospital must arrange referral to a partner. If you decline that transfer,
         JKN won’t cover the subsequent stay there. Ask the team to explain the transfer and any charges.
         For billing questions, keep the paperwork and call <a href="tel:165">BPJS 165</a>.</p>
-      <p><a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Perpres 117/2026, arts. 49, 57, 68, 74 and 84</a> ·
-        <a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=78">BPJS patient guide, pp. 76–78</a></p>
-    </aside>
 
-    <h2>Why did Siloam decline to renew?</h2>
-    <p>In <a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">November</a>, Siloam confirmed plans for a major renovation.
+    </aside>
+    <details class="references">
+      <summary>Sources <span class="vh">for emergency care </span><span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76">Health Law 17/2023, art. 174</a></li>
+        <li><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes006.pdf#page=16">Hospital service rules, art. 36</a></li>
+        <li><a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Perpres 117/2026, arts. 49, 57, 68, 74 and 84</a></li>
+        <li><a href="https://www.bpjs-kesehatan.go.id/uploads/information/4bd28c6ea8f022040f6eb93cfcd6e723.pdf#page=78">BPJS patient guide, pp. 76–78</a></li>
+      </ul>
+    </details>
+
+    <h2 id="reason">Why did Siloam decline to renew?</h2>
+    <p>In November, Siloam confirmed plans for a major renovation.
       BPJS Denpasar said hospital management chose not to apply for a 2027 contract.
-      The <a href="https://www.nusabali.com/berita/238806/dua-rs-baru-gabung-kerjasama-bpjs-denpasar-satu-tak-perpanjang">11 December follow-up</a> attributed the decision to renovation
+      The 11 December follow-up attributed the decision to renovation
       and reported that claims or service issues were not the cause. We found no public evidence
       linking unpaid bills to this decision. No date for rejoining was confirmed.</p>
-    <p>On 14 November, the <a href="https://www.nusabali.com/berita/236427/tak-perpanjang-kerja-sama-bpjs-2027-komisi-iv-dprd-badung-minta-diskes-kaji-keputusan-rs-siloam">chair of Badung’s council health commission</a>
+    <p>On 14 November, the chair of Badung’s council health commission
       called for the local Health Office to review the decision. We found no published outcome of that request.
       The <a href="oversight.html#siloam">supervisory chair’s past employment at Siloam</a> is documented separately.</p>
     <p>The branch reported one non-renewal in its
-      <a href="https://bali.antaranews.com/berita/398370/bpjs-kesehatan-denpasar-proses-reaktivasi-pbi-jkn-yang-dinonaktifkan">Denpasar, Badung and Tabanan area</a>.
+      Denpasar, Badung and Tabanan area.
       It also reported two new partners, Hermina Badung from 1 November and RSUD Giri Asih from
       1 December 2026. Other parts of Bali have separate branches.</p>
+    <details class="references">
+      <summary>Sources <span class="vh">for Why did Siloam decline to renew? </span><span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://www.nusabali.com/berita/236041/rs-siloam-bali-tak-layani-pasien-bpjs-mulai-2027-tiga-rs-jadi-alternatif">NusaBali · November notice and renovation plans</a></li>
+        <li><a href="https://www.nusabali.com/berita/238806/dua-rs-baru-gabung-kerjasama-bpjs-denpasar-satu-tak-perpanjang">NusaBali · BPJS Denpasar’s December explanation</a></li>
+        <li><a href="https://www.nusabali.com/berita/236427/tak-perpanjang-kerja-sama-bpjs-2027-komisi-iv-dprd-badung-minta-diskes-kaji-keputusan-rs-siloam">NusaBali · Badung council calls for review</a></li>
+        <li><a href="https://bali.antaranews.com/berita/398370/bpjs-kesehatan-denpasar-proses-reaktivasi-pbi-jkn-yang-dinonaktifkan">ANTARA Bali · Denpasar branch network changes</a></li>
+      </ul>
+    </details>
 
     <h2 id="accounts">What the Bali accounts show</h2>
     <p>Siloam reports the Sunset Road hospital in Kuta as <strong>Siloam Hospital Denpasar</strong>.
-      Its <a href="https://mysiloam-api.siloamhospitals.com/storage-down/file-web-cms/17459502701625876.pdf#page=82">hospital directory</a> and the
-      <a href="https://firstreit.listedcompany.com/newsroom/20260401_080242_AW9U_UJ8K992035TY3JNK.1.pdf#page=3">property owner’s filing</a> confirm the location.
-      The <a href="https://sirs.kemkes.go.id/fo/home/profile_rs/5103035">Health Ministry’s profile</a> shows the same address.
+      Its hospital directory and the
+      property owner’s filing confirm the location.
+      The Health Ministry’s profile shows the same address.
       The accounts list BIMC Kuta and BIMC Nusa Dua separately.</p>
     <table class="numbers">
       <caption>Denpasar operation · January to September · Rp billion</caption>
@@ -84,69 +138,131 @@
         <tr><th scope="row">Capital expenditure</th><td>24.117</td><td>67.462</td><td>+179.7%</td></tr>
       </tbody>
     </table>
-    <p class="chart-source"><a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=108">Siloam unaudited interim accounts, note 36, PDF pp. 108–109</a>.
+    <p class="chart-source">Siloam unaudited interim accounts, note 36, PDF pp. 108–109.
       Figures cover all payers. We converted the reported millions to billions of rupiah and calculated the year-on-year changes.</p>
     <p>Capital spending nearly tripled. The filing doesn’t say how much went to a renovation.
       A hospital can report a profit while it waits for payment. The
-      <a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=47">receivables note</a> gives no separate amount owed by BPJS to the Bali hospital.</p>
+      receivables note gives no separate amount owed by BPJS to the Bali hospital.</p>
 
     <details>
       <summary>Did the hospital property change hands?</summary>
       <p>Yes. On 24 September 2026, Siloam and a subsidiary acquired all shares of PT Dasa Graha Jaya,
         the company that owned the hospital property. This transaction concerns ownership of the building.
-        It doesn’t show that the hospital operator changed or why the BPJS contract ended.
-        <a href="https://firstreit.listedcompany.com/newsroom/20260401_080242_AW9U_UJ8K992035TY3JNK.1.pdf#page=3">First REIT, p. 3</a> · <a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=110">Siloam, note 37</a></p>
+        It doesn’t show that the hospital operator changed or why the BPJS contract ended.</p>
+    </details>
+    <details class="references">
+      <summary>Sources <span class="vh">for What the Bali accounts show </span><span class="ref-count">6</span></summary>
+      <ul role="list">
+        <li><a href="https://mysiloam-api.siloamhospitals.com/storage-down/file-web-cms/17459502701625876.pdf#page=82">Siloam · Hospital directory, p. 82</a></li>
+        <li><a href="https://sirs.kemkes.go.id/fo/home/profile_rs/5103035">Ministry of Health · Siloam Bali profile</a></li>
+        <li><a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=108">Siloam · Interim accounts, note 36, PDF pp. 108–109</a></li>
+        <li><a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=47">Siloam · Receivables, PDF p. 47</a></li>
+        <li><a href="https://firstreit.listedcompany.com/newsroom/20260401_080242_AW9U_UJ8K992035TY3JNK.1.pdf#page=3">First REIT · Property and ownership, p. 3</a></li>
+        <li><a href="https://idx.id/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/01_Laporan_Keuangan/02_Soft_Copy_Laporan_Keuangan/Laporan%20Keuangan%20Tahun%202026/TW3/SILO/Financial%20Statement%20SIH%20Tbk%20September%2030%202026.pdf#page=110">Siloam · Acquisition, note 37</a></li>
+      </ul>
     </details>
 
     <h2 id="claims">What “tighter BPJS verification” means</h2>
     <p>BPJS checks whether a hospital’s bill matches the treatment recorded. For example, a reviewer
       may ask for the medical notes supporting a billed procedure. That can delay payment while
-      the hospital supplies the missing evidence. A pending bill can still be paid.
-      <a href="https://jdih.djsn.go.id/assets/file/07-bpjs-2018.pdf#page=24">Claims review procedure, art. 31</a> ·
-      <a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Current rules, arts. 83–88</a></p>
-    <p><a href="https://link.brights.id/brids/storage/39458/20250602-SILO.pdf#page=3">BRI Danareksa’s June 2025 report, pp. 1 and 3</a>
+      the hospital supplies the missing evidence. A pending bill can still be paid.</p>
+    <p>BRI Danareksa’s June 2025 report, pp. 1 and 3
       put BPJS at <strong>17.4% of Siloam group revenue</strong> in the first quarter of 2025,
       down from 18.0% a year earlier. The analysts attributed the shift to stricter checks.
       The figures measure where revenue came from. They give no figure for unpaid claims at Siloam Bali.</p>
-    <p>The <a href="https://www.brights.id/en/research-and-news/research-report/siloam-international-hospital-siloij-rp1650-buy-tp-rp2500-operational-growth-momentum-remains-intact-despite-higher-financing-costs">12 November 2026 update</a> put BPJS at
+    <details class="references">
+      <summary>Sources <span class="vh">for What “tighter BPJS verification” means </span><span class="ref-count">3</span></summary>
+      <ul role="list">
+        <li><a href="https://jdih.djsn.go.id/assets/file/07-bpjs-2018.pdf#page=24">BPJS claims review procedure, art. 31</a></li>
+        <li><a href="https://drive.google.com/file/d/1p4qqKmtyhkG0oaVYood9Z_2d81UA7wAm/view?usp=sharing">Perpres 117/2026, arts. 83–88</a></li>
+        <li><a href="https://link.brights.id/brids/storage/39458/20250602-SILO.pdf#page=3">BRI Danareksa · June 2025 report, pp. 1 and 3</a></li>
+      </ul>
+    </details>
+
+    <h2 id="payers">Where did Siloam’s growth come from?</h2>
+    <p>BRI Danareksa’s 12 November 2026 update put BPJS at
       <strong>15.1% of group revenue in July–September 2026</strong> and described a group strategy of prioritizing
       private payers. It didn’t attribute the Bali contract decision to that strategy.</p>
-    <p>How can the share fall while the amount grows? Across the first nine months of 2026, the
-      <a href="https://link.brights.id/brids/storage/47866/20261112-SILO.pdf#page=2">analysts’ revenue charts</a> show
-      BPJS revenue rising 2.7% year on year, from Rp1.593 trillion to Rp1.636 trillion.
-      Private-payer revenue grew faster, by 13.1%. Revenue records what the hospital earned.
-      Only payment records can show when the cash arrived.</p>
-    <h2>Do payment delays explain the change?</h2>
-    <p>In Bali, <a href="https://www.nusabali.com/berita/239027/regulasi-berubah-rsud-wangaya-perkuat-evaluasi-klaim-bpjs">RSUD Wangaya’s billing team</a> explained how
+    <p><strong>Private payers accounted for about 96% of the group’s revenue growth</strong>
+      in the first nine months of 2026. BPJS revenue also rose, but much more slowly.</p>
+    <figure class="explorer" id="revenue" hidden>
+      <figcaption>Siloam revenue by payer<span>All hospitals · January to September</span></figcaption>
+      <div class="plot-modes" role="group" aria-label="Siloam revenue by payer">
+        <button type="button" data-mode="amount" aria-pressed="true">Revenue</button>
+        <button type="button" data-mode="ratio" aria-pressed="false">Share</button>
+        <button type="button" data-mode="delta" aria-pressed="false">Growth</button>
+      </div>
+      <div class="plot-key" aria-hidden="true"><span class="key-0">Private</span><span class="key-1">BPJS</span></div>
+      <div class="plot-area"></div>
+      <p class="plot-note" aria-live="polite"></p>
+    </figure>
+    <details class="plot-table" id="revenue-table" open>
+      <summary>Revenue figures and growth rates</summary>
+      <table class="numbers payer-revenue">
+        <caption>Siloam group · January to September · Rp billion</caption>
+        <thead><tr><th scope="col">Payer</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">Growth</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Private</th><td>7,833</td><td>8,856</td><td>+13.1%</td></tr>
+          <tr><th scope="row">BPJS</th><td>1,593</td><td>1,636</td><td>+2.7%</td></tr>
+          <tr><th scope="row">Total</th><td>9,426</td><td>10,492</td><td>+11.3%</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="chart-source">The 96% estimate divides the Rp1,023 billion increase in private revenue by the Rp1,066 billion total increase. Figures come from page 2 of the November report.</p>
+    <p>Across those nine months, BPJS’s share fell from 16.9% to 15.6% because the total grew faster.
+      The 15.1% above covers just the third quarter. These are group revenues. They cannot tell us
+      whether BPJS paid the Bali hospital on time or why the hospital chose to leave the network.</p>
+    <details class="references">
+      <summary>Sources <span class="vh">for Where did Siloam’s growth come from? </span><span class="ref-count">2</span></summary>
+      <ul role="list">
+        <li><a href="https://www.brights.id/en/research-and-news/research-report/siloam-international-hospital-siloij-rp1650-buy-tp-rp2500-operational-growth-momentum-remains-intact-despite-higher-financing-costs">BRI Danareksa · November 2026 company update</a></li>
+        <li><a href="https://link.brights.id/brids/storage/47866/20261112-SILO.pdf#page=2">BRI Danareksa · Revenue by payer, p. 2, exhibits 1–4</a></li>
+      </ul>
+    </details>
+
+    <h2 id="delays">Do payment delays explain the change?</h2>
+    <p>In Bali, RSUD Wangaya’s billing team explained how
       missing records, coding corrections and questions about whether a case qualified as an emergency
       could send a claim back for review. That interview concerned Wangaya.</p>
     <p>There’s evidence of delays at other hospitals.
-      <a href="https://djsn.go.id/berita/monitoring-dan-evaluasi-terkait-efektivitas-penyelesaian-klaim-pending-dispute-dan-implementasi-sistem-pencegahan-penanganan-kasus-fraud-pada-program-jkn">DJSN’s September 2026 review in Lubuk Linggau</a> identified a backlog
+      DJSN’s September 2026 review in Lubuk Linggau identified a backlog
       at two hospitals and problems such as coding errors. We found no corresponding evidence that
       unpaid claims drove Siloam Bali’s decision.</p>
-    <p>In a <a href="https://www.independen.id/bpjs-kesehatan-di-ambang-gagal-bayar">July interview</a>, the head of Indonesia’s private hospitals association
+    <p>In a July interview, the head of Indonesia’s private hospitals association
       (ARSSI) said around <strong>70% of member hospitals</strong> had unstable cash flow.
-      On 28 October, <a href="https://www.antaranews.com/berita/5816515/bpjs-kesehatan-sebut-pending-klaim-nasional-hanya-4-persen">BPJS’s director put the national pending claim rate at 4%</a>.
+      On 28 October, BPJS’s director put the national pending claim rate at 4%.
       One figure counts hospitals experiencing financial pressure. The other describes claims under review.</p>
     <details>
       <summary>Can we verify the reported 13.7% pending rate?</summary>
-      <p>An <a href="https://rmol.id/read/2026/10/13/724865/napas-tersengal-rumah-sakit-swasta">October opinion column</a> attributed a 13.7% average to ARSSI.
+      <p>An October opinion column attributed a 13.7% average to ARSSI.
         We could not verify the underlying survey, its sample or how the authors counted claims.
         BPJS’s 4% statement also left the time period and calculation unspecified.
         Neither figure establishes a pending rate for Siloam Bali.</p>
     </details>
-    <h2>What do the national finances show?</h2>
-      <p>On <a href="https://presidenri.go.id/siaran-pers/presiden-prabowo-bahas-penguatan-bpjs-kesehatan-pemerintah-siapkan-tambahan-rp20-triliun/">28 September 2026</a>,
+    <details class="references">
+      <summary>Sources <span class="vh">for Do payment delays explain the change? </span><span class="ref-count">5</span></summary>
+      <ul role="list">
+        <li><a href="https://www.nusabali.com/berita/239027/regulasi-berubah-rsud-wangaya-perkuat-evaluasi-klaim-bpjs">NusaBali · How RSUD Wangaya reviews bills</a></li>
+        <li><a href="https://djsn.go.id/berita/monitoring-dan-evaluasi-terkait-efektivitas-penyelesaian-klaim-pending-dispute-dan-implementasi-sistem-pencegahan-penanganan-kasus-fraud-pada-program-jkn">DJSN · September review in Lubuk Linggau</a></li>
+        <li><a href="https://www.independen.id/bpjs-kesehatan-di-ambang-gagal-bayar">Independen · July interview on pending claims</a></li>
+        <li><a href="https://www.antaranews.com/berita/5816515/bpjs-kesehatan-sebut-pending-klaim-nasional-hanya-4-persen">ANTARA · BPJS director on pending claims</a></li>
+        <li><a href="https://rmol.id/read/2026/10/13/724865/napas-tersengal-rumah-sakit-swasta">RMOL · October opinion column</a></li>
+      </ul>
+    </details>
+
+    <h2 id="national">What do the national finances show?</h2>
+      <p>On 28 September 2026,
         the government reported Rp118 trillion collected and Rp132 trillion paid out, a cash flow
         gap of Rp14 trillion. It approved Rp20 trillion in support.
-        On <a href="https://en.antaranews.com/news/448419/bpjs-kesehatan-says-finances-remain-healthy-amid-hospital-exits">8 December</a>, BPJS’s president director
+        On 8 December, BPJS’s president director
         said the agency had received the funds and held reserves equal to about 1.5 months of claims.
-        <a href="https://wartaekonomi.co.id/read653277/bpjs-kesehatan-soal-banyak-rs-putus-kerja-sama-ada-dugaan-fraud-dan-klaim-tak-dibayarkan">BPJS’s supervisory chair</a>
+        BPJS’s supervisory chair
         described how reviewers may hold individual claims for investigation.
-        <a href="https://mediaindonesia.com/humaniora/966509/17-faskes-berhenti-kerja-sama-bpjs-kesehatan-tegaskan-bukan-soal-pembayaran">BPJS denied a payment default</a>.
+        BPJS denied a payment default.
         These national figures cannot establish what happened to any particular hospital’s bills.</p>
-    <p><a href="coverage.html">See which members fall behind on contributions</a> ·
-      <a href="oversight.html">See the insurer links and corruption records</a></p>
+    <p>BPJS’s chief also described how much more the program could collect if 52 million inactive members
+      paid contributions. Inactive membership can also follow a change in subsidies.
+      <a href="coverage.html#inactive">See the breakdown of inactive membership →</a></p>
 
     <details>
       <summary>What evidence would settle the question?</summary>
@@ -158,9 +274,18 @@
         <em lang="id">Tautan → Layanan Fasilitas Kesehatan</em>. It timed out during our payment check.
         A total of completed payments alone would still leave outstanding balances unknown.</p>
     </details>
+    <details class="references">
+      <summary>Sources <span class="vh">for What do the national finances show? </span><span class="ref-count">4</span></summary>
+      <ul role="list">
+        <li><a href="https://presidenri.go.id/siaran-pers/presiden-prabowo-bahas-penguatan-bpjs-kesehatan-pemerintah-siapkan-tambahan-rp20-triliun/">President’s office · Funding announcement, 28 September</a></li>
+        <li><a href="https://en.antaranews.com/news/448419/bpjs-kesehatan-says-finances-remain-healthy-amid-hospital-exits">ANTARA · Reserves and funding, 8 December</a></li>
+        <li><a href="https://wartaekonomi.co.id/read653277/bpjs-kesehatan-soal-banyak-rs-putus-kerja-sama-ada-dugaan-fraud-dan-klaim-tak-dibayarkan">Warta Ekonomi · Supervisory chair on disputed claims</a></li>
+        <li><a href="https://mediaindonesia.com/humaniora/966509/17-faskes-berhenti-kerja-sama-bpjs-kesehatan-tegaskan-bukan-soal-pembayaran">Media Indonesia · BPJS response on hospital departures</a></li>
+      </ul>
+    </details>
 
     <h2 id="comparison">Other hospital changes</h2>
-    <p><a href="https://mediaindonesia.com/humaniora/966509/17-faskes-berhenti-kerja-sama-bpjs-kesehatan-tegaskan-bukan-soal-pembayaran">BPJS reported on 11 December</a> that 17 hospitals and specialist
+    <p>BPJS reported on 11 December that 17 hospitals and specialist
       clinics combined had left during 2026. Reasons included fraud findings, expired permits or accreditation,
       closures and ownership changes.</p>
     <p>For 2027, BPJS flagged <strong>eight possible non-renewals</strong>. It mentioned staffing levels,
@@ -185,8 +310,18 @@
     </table>
     <p class="disclaim">Historical dates describe specific contracts. Always check the current branch,
       clinic and visit date with your provider or BPJS 165.</p>
-    <p><a href="index.html#decide">Work out your referral path →</a></p>
+    <details class="references">
+      <summary>Sources <span class="vh">for Other hospital changes </span><span class="ref-count">1</span></summary>
+      <ul role="list">
+        <li><a href="https://mediaindonesia.com/humaniora/966509/17-faskes-berhenti-kerja-sama-bpjs-kesehatan-tegaskan-bukan-soal-pembayaran">Media Indonesia · December update on hospital departures</a></li>
+      </ul>
+    </details>
+    <footer class="report-footer">
+      <a href="index.html#hospitals">← Bali hospital lookup</a>
+      <a href="#site-menu">Back to top ↑</a>
+    </footer>
   </article>
-</main>
+  </main>
+</div>
 </body>
 </html>

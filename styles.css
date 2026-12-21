@@ -462,24 +462,7 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
 .timeline p { margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--step--1); }
 
 /* ── sources ──────────────────────────────────────────────── */
-.srcs { list-style: none; margin: 0; padding: 0; max-width: 72ch; }
-.srcs li {
-  display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0 1.15rem;
-  align-items: baseline;
-  padding: .62rem 0; border-bottom: 1px solid var(--rule);
-  font-size: var(--step--1); color: var(--ink-faint);
-}
-.srcs .what { min-width: 0; line-height: 1.5; }
-.srcs .when {
-  font-variant-numeric: tabular-nums; font-size: .72rem;
-  letter-spacing: .02em; color: var(--accent); font-weight: 700;
-  white-space: nowrap;
-}
-.srcs em { font-style: normal; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-left: .35rem; }
 
-@media (max-width: 34rem) {
-  .srcs li { grid-template-columns: 1fr; gap: .25rem; }
-}
 
 /* ── responsive ───────────────────────────────────────────── */
 @media (max-width: 60rem) {
@@ -490,11 +473,6 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
     gap: 1rem 1.5rem; padding: 1.1rem 1.25rem;
     border-right: none; border-bottom: 1px solid var(--rule);
   }
-  .rail nav { flex: 1 1 100%; order: 3; }
-  .toc { display: flex; flex-wrap: wrap; gap: .1rem .4rem; }
-  .toc a { padding: .3rem .6rem; border-left: none; border-bottom: 2px solid transparent; }
-  .toc a::before { display: none; }
-  .toc a.active { border-left-color: transparent; border-bottom-color: var(--accent); }
   .theme { margin-top: 0; margin-left: auto; }
   main { padding-top: 2.5rem; }
 }
@@ -507,8 +485,6 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
 
 
 /* Hospital notices, sources and report */
-.rail-news { display: flex; flex-direction: column; gap: .7rem; font-size: var(--step--1); font-weight: 600;
-  padding-block-start: 1rem; border-top: 1px solid var(--rule-hard); }
 .front-news { margin: 1.65rem 0 0; display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0;
   border-block: 1px solid var(--rule-hard); font-size: var(--step--1); font-weight: 600; }
 .front-news time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
@@ -530,17 +506,9 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .htable .unk { text-decoration: none; }
 .field { max-width: 100%; min-width: 0; }
 .calcout { flex-basis: 100%; }
-.report { max-width: 64rem; margin-inline: auto; padding-top: 1.6rem; }
-.report-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between;
-  padding-bottom: 1.3rem; border-bottom: 1px solid var(--rule-hard);
-  margin-bottom: 1rem; font-weight: 600; font-size: var(--step--1); }
-.report .theme { margin: 0; }
-.report-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .5rem;
-  margin-bottom: clamp(2rem, 5vw, 3rem); font-size: var(--step--1); font-weight: 600; }
-.report-links [aria-current="page"] { color: var(--ink); text-decoration: none; }
+.report { max-width: 64rem; width: 100%; }
 .report .network-note h2 { margin-top: 0; font-size: var(--step-1); }
-.report .jump-links, .report .chart-source { font-size: var(--step--1); }
-.report .back-home { border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1rem; }
+.report .chart-source { font-size: var(--step--1); }
 .report .case-list { padding: 0; list-style: none; max-width: 68ch; }
 .case-list li { border-block-start: 1px solid var(--rule); padding-block: 1rem; color: var(--ink-soft); }
 .case-list li > strong:first-child { display: block; margin-bottom: .35rem; }
@@ -562,7 +530,6 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .distribution li span:first-child::before { content: ""; flex: none; width: .72rem; height: .72rem; }
 .distribution b { color: var(--ink); }
 @media (max-width: 32rem) {
-  .report-links { gap: .5rem 1rem; }
   .distribution li { grid-template-columns: 1fr auto; gap: 0 .5rem; }
   .distribution li span:last-child { grid-column: 2; }
   .distribution li span:first-child { grid-row: span 2; align-self: center; }
@@ -602,7 +569,6 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 @media (max-width: 60rem) {
   .rail { gap: .85rem 1rem; }
   .rail-head span { letter-spacing: .025em; }
-  .rail .rail-news { flex-direction: row; flex-wrap: wrap; order: 4; gap: .5rem 1.2rem; padding-top: .8rem; }
 }
 @media screen and (max-width: 46rem) {
   .front-news { flex-direction: column; gap: .25rem; }
@@ -627,6 +593,142 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
   .field input, .field select { font-size: 1rem; }
   .network-note { padding: 1rem; }
 }
+/* Shared patient guide and report navigation */
+.rail { gap: 1.45rem; }
+.rail-head { color: var(--ink); text-decoration: none; }
+.rail-head strong { font-size: 1.28rem; }
+.rail-head:hover strong { color: var(--accent); }
+.rail nav { border-top: 1px solid var(--rule-hard); }
+.rail summary, .references summary {
+  display: flex; align-items: center; min-height: 2.75rem; gap: .65rem;
+  list-style: none; line-height: 1.4;
+}
+.rail summary::-webkit-details-marker, .references summary::-webkit-details-marker { display: none; }
+.rail summary {
+  justify-content: space-between; font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .11em; color: var(--ink-soft);
+}
+.rail summary::after, .references summary::before {
+  content: ""; width: .42rem; height: .42rem; flex: none; margin-right: .25rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+}
+.rail details[open] summary::after, .references[open] summary::before { transform: translateY(-.12rem) rotate(45deg); }
+.rail summary:hover, .references summary:hover { color: var(--accent); }
+.rail .theme { order: 4; }
+.toc a[aria-current="location"] { color: var(--accent); border-color: currentColor; font-weight: 700; }
+.report-choices a {
+  display: block; padding: .48rem 0; font-size: var(--step--1); line-height: 1.4;
+  color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.report-choices a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.report-choices a[aria-current] { color: var(--accent); }
+.report-choices a[aria-current]::before { content: "→ "; }
+.report-footer {
+  max-width: 68ch; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
+  border-top: 1px solid var(--rule-hard); margin-top: 2.4rem; padding-block: 1.25rem;
+}
+.report-footer a { font-size: var(--step--1); font-weight: 600; }
+.report h3 { margin-top: 1.65rem; text-wrap: balance; }
+.report .network-note h3 { margin-top: 0; }
+.report .case-list a[href="inhealth-transition.html"] { display: block; margin-top: .65rem; font-weight: 600; }
+.payer-revenue tbody tr:last-child { font-weight: 700; }
+
+/* References stay beside their topic, one source per line. */
+.report details.references, #sources .references {
+  max-width: 68ch; padding-block: 0; margin-block: .85rem;
+  border-top: 0; border-bottom: 1px solid var(--rule);
+}
+.references summary {
+  width: fit-content; color: var(--ink-soft); font-size: var(--step--1);
+  padding: .55rem .2rem; font-weight: 600;
+}
+.references[open] summary { color: var(--accent); }
+.ref-count { color: var(--ink-faint); font-weight: 400; font-variant-numeric: tabular-nums; }
+.ref-count::before { content: "("; }
+.ref-count::after { content: ")"; }
+.references ul { list-style: none; padding-left: 1.5rem; margin: 0 0 1rem; }
+.references li { font-size: var(--step--1); line-height: 1.5; }
+.references a { display: inline-block; padding: .45rem 0; }
+#sources .references { margin-block: 0; }
+#sources .references summary { width: 100%; min-height: 3.3rem; font-size: var(--step-0); }
+#sources .ref-count { margin-left: auto; font-size: var(--step--1); }
+#sources .disclaim { margin-bottom: 1rem; }
+@media (max-width: 60rem) {
+  .rail { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding-block: .9rem .1rem; }
+  .rail .rail-head { padding-bottom: .8rem; }
+  .rail .theme { order: 0; }
+  .rail nav { grid-column: 1 / -1; }
+  .rail summary { color: var(--accent); }
+  .rail nav details[open] { padding-bottom: .6rem; }
+  .toc, .report-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem,100%),1fr)); }
+  .rail nav a { padding-block: .68rem; font-size: .94rem; }
+  .toc a::before { top: .93rem; }
+  .report, #main { padding-top: 1.75rem; }
+  .report-footer a, .references a { padding-block: .65rem; }
+  .report h1 { max-width: 25ch; }
+}
+@media (max-height: 780px) and (min-width: 60.01rem) {
+  .rail { padding-block: 1.25rem; gap: .85rem; }
+  .rail nav a { padding-block: .35rem; }
+}
+/* Compare membership and hospital revenue using the figures in the source tables. */
+.explorer {
+  --overdue: oklch(57% .127 56);
+  --other: color-mix(in oklab, var(--paper) 45%, var(--ink-soft));
+  max-width: 43rem; margin: 1.75rem 0 0; padding-block: 1.25rem;
+  border-top: 2px solid var(--ink); font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.explorer figcaption { font: 700 var(--step-1)/1.2 var(--serif); }
+.explorer figcaption span { display: block; margin-top: .4rem; color: var(--ink-soft); font: 400 var(--step--1)/1.4 var(--sans); }
+.plot-modes { display: flex; margin-block: 1rem; border-block: 1px solid var(--rule-hard); }
+.plot-modes button, .plot-row {
+  font: inherit; background: transparent; border: 0; cursor: pointer; color: var(--ink-soft);
+}
+.plot-modes button { flex: 1; min-height: 2.85rem; font-weight: 600; padding: .5rem .2rem; line-height: 1.25; }
+.plot-modes button[aria-pressed="true"] { background: var(--accent-lo); box-shadow: inset 0 -3px var(--accent); color: var(--ink); }
+.plot-modes button:hover, .plot-row:hover { color: var(--accent); background-color: var(--sunk); }
+.plot-key { display: flex; gap: .4rem 1.15rem; flex-wrap: wrap; }
+.plot-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.plot-key span::before { content: ""; width: .85rem; height: .85rem; }
+.plot-key .key-0::before, .plot-track .key-0 { background-color: var(--accent); }
+.plot-key .key-1::before, .plot-track .key-1 {
+  background: repeating-linear-gradient(125deg, transparent 0 3px, #fff5 3px 4px), var(--overdue);
+}
+.plot-key .key-2::before, .plot-track .key-2 { background-color: var(--other); }
+.explorer[data-view="inactive"] .plot-key .key-0 { display: none; }
+.plot-scale { text-align: right; font-size: .78rem; margin: .9rem 0 .3rem; color: var(--ink-soft); }
+.plot-label, .plot-line { display: flex; gap: .3rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+.plot-label { font-weight: 600; color: var(--ink); }
+.plot-label b, .plot-line b { font-variant-numeric: tabular-nums; }
+.plot-row { display: block; text-align: left; width: 100%; padding: .52rem .55rem .65rem; }
+.plot-row[aria-pressed="true"] { background-color: var(--accent-lo); }
+.plot-row[aria-pressed="true"] .plot-label span::before { content: "› "; color: var(--accent); }
+.plot-track { display: flex; height: .8rem; margin-top: .4rem; background-color: var(--rule); }
+.plot-note { margin: .8rem 0 0; color: var(--ink-soft); line-height: 1.6; }
+.plot-note strong { display: block; margin-bottom: .35rem; }
+.plot-note .plot-line { gap: 0 .35rem; }
+.revenue-row { padding: .5rem 0 .85rem; }
+.revenue-row .plot-track { height: 2rem; margin-block: .5rem; }
+.revenue-row .plot-line { color: var(--ink-soft); }
+.revenue-row .plot-line b { font-weight: 500; }
+.revenue-row .plot-label { font-size: var(--step-0); }
+.report .plot-table { max-width: 43rem; }
+.plot-table summary { font-size: var(--step--1); }
+.plot-table .numbers { margin-top: .5rem; }
+.report .timeline-events { border-inline-start: 1px solid var(--rule-hard); margin-left: .4rem; }
+.timeline-events li { position: relative; padding: 0 0 1.4rem 1.35rem; border: 0; }
+.timeline-events li:last-child { padding-bottom: 0; }
+.timeline-events li::before {
+  content: ""; position: absolute; top: .38em; left: -.37rem; width: .68rem; height: .68rem;
+  background: var(--accent); border-radius: 50%; outline: .22rem solid var(--paper);
+}
+@media (max-width: 30rem) {
+  .plot-key { gap: .35rem .7rem; font-size: .75rem; }
+  .plot-label, .plot-line { column-gap: .4rem; }
+  .plot-key span::before { width: .68rem; height: .68rem; }
+  .plot-row { padding-inline: .3rem; }
+}
 /* ── print ────────────────────────────────────────────────────
    People print the action list to carry to the hospital. The dark
    theme is attribute-keyed and survives print, while backgrounds are
@@ -638,7 +740,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
     --rule: #bbb; --rule-hard: #888;
     --accent: #005e52; --good: #1d5c30; --warn: #7a4a00; --danger: #8a1c12;
   }
-  .rail, .report-head, .theme, .filters, .crumbs, .restart, .copy, .skip { display: none !important; }
+  .rail, .report-footer, .theme, .filters, .crumbs, .restart, .copy, .skip { display: none !important; }
   .shell { grid-template-columns: 1fr; }
   main { padding: 0; }
   .tablewrap { overflow: visible; max-height: none; border: none; }

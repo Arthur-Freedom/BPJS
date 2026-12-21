@@ -1,6 +1,6 @@
 # BPJS
 
-[Open the Bali patient guide](https://arthur-freedom.github.io/BPJS/) · [Siloam Bali and hospital changes](https://arthur-freedom.github.io/BPJS/siloam-bali.html) · [Coverage and payments](https://arthur-freedom.github.io/BPJS/coverage.html) · [Oversight and insurers](https://arthur-freedom.github.io/BPJS/oversight.html)
+[Open the Bali patient guide](https://arthur-freedom.github.io/BPJS/) · [Siloam Bali and hospital changes](https://arthur-freedom.github.io/BPJS/siloam-bali.html) · [Coverage and payments](https://arthur-freedom.github.io/BPJS/coverage.html) · [Oversight and insurers](https://arthur-freedom.github.io/BPJS/oversight.html) · [Mukti’s transition](https://arthur-freedom.github.io/BPJS/inhealth-transition.html)
 
 An independent English-language guide to JKN referrals in Bali. It includes Indonesian phrases for clinic visits, a referral date checker and a searchable hospital directory. This is an unofficial reference. Confirm coverage with BPJS Kesehatan on 165.
 
@@ -18,11 +18,15 @@ Open `index.html` directly or run `python -m http.server 8000 --bind 127.0.0.1` 
 - [Emergency rights](siloam-bali.html#emergency) distinguish every hospital’s duty to treat from the criteria for JKN payment and transfer. See [Health Law 17/2023, art. 174](https://kemkes.go.id/app_asset/file_content_download/UU-Nomor-17-Tahun-2023-fin.pdf#page=76) and Perpres 117/2026, arts. 49, 57, 68, 74 and 84.
 - [Coverage and payments](coverage.html) keeps dated enrollment figures separate from active status and continuous on-time payment. Each distribution uses raw counts for bar widths. When updating, verify the sum, denominator, labels, dates and displayed percentages against one source for each bar.
 - [Oversight and insurers](oversight.html) compares the February 2026 appointment list with 16 insurers’ named directors, commissioners and direct shareholders. Three older insurer snapshots are listed separately. Check for new appointments and updated disclosures before extending that conclusion. Distinguish past employment, company stakes, suspected fraud, contract action and final judgments.
+- [Appointments](oversight.html#appointments) distinguish the president’s role from the minister’s swearing-in ceremony. [Hospital recoveries](oversight.html#recovery) separate civil action, repayments and criminal investigations.
+- [Siloam group revenue](siloam-bali.html#payers) compares the same nine months in both years. The group figures do not identify individual hospital payment delays.
+- [The Inhealth transition](inhealth-transition.html) compares the effective resignation date, conflicting meeting records and collective pay disclosures. Keep reported dates separate from any finding by a regulator.
+- The [50 million claim](coverage.html#inactive) compares remarks made on different dates. Use the April 2026 proportions only for the April total.
 - The [Bali accounts](siloam-bali.html#accounts) compare the Denpasar segment in note 36 of the September 2026 interim filing. Preserve the nine-month comparison and distinguish all-payer revenue, claims and cash received. For ownership, check for a closing notice or merger approval before treating the October 2026 conditional Inhealth agreement as complete.
 
 ## Maintenance
 
-`data.js` contains hospital records, guided paths, common claims and policy dates. `app.js` renders the interactive guide. All four pages use `theme.js` and `styles.css`. The only preference saved by the site is the selected theme. Guided outcomes use URL fragments, so check the URL before sharing a link.
+`data.js` contains hospital records, guided paths, common claims and policy dates. `app.js` renders the interactive guide. All five pages use `theme.js`, `navigation.js` and `styles.css`. The Bali patient guide is the homepage. The Reports menu links the four reports, with expandable source lists beneath each topic. `charts.js` builds interactive comparisons from the tables in the coverage and hospital reports. Update the counts in the group rows whenever you update their totals. The only preference saved by the site is the selected theme. Guided outcomes use URL fragments, so check the URL before sharing a link.
 
 Run these checks with Node.js 20 or newer.
 
