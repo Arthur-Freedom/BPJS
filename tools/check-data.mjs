@@ -49,3 +49,39 @@ visit('start');
 assert.equal(visited.size, Object.keys(NODES).length, 'Unreachable decision branch');
 console.log(JSON.stringify({ hospitals: HOSPITALS.length, registryListings: registry.size, counts,
   unverifiedClasses: HOSPITALS.filter(h => !h.cls).length, decisionNodes: visited.size, checkedAt: REGISTRY_META.checkedAt }));
+
+// Every class links to one Ministry profile. BPJS codes belong to a separate registry.
+const profiles = new Set();
+for (const h of HOSPITALS) {
+  if (h.cls === null) {
+    assert.equal(h.sirsId, undefined);
+    continue;
+  }
+  assert.match(h.sirsId, /^\d{7}$/);
+  assert.ok(!profiles.has(h.sirsId), 'Duplicate SIRS identity ' + h.sirsId);
+  profiles.add(h.sirsId);
+  assert.ok(['A', 'B', 'C', 'D', 'D PRATAMA'].includes(h.cls));
+}
+const index = read('index.html');
+const report = read('siloam-bali.html');
+const siloam = HOSPITALS.find(h => h.registryCode === '0227R005');
+assert.equal(siloam.notice.href, '#siloam-bali');
+for (const page of [index, report]) assert.ok(page.includes('1 January 2027'));
+assert.ok(index.includes('id="siloam-bali"') && index.includes('href="siloam-bali.html"'));
+
+const app = read('app.js');
+const calc = app.slice(app.indexOf('const ESTIMATE_DAYS'), app.indexOf('function runCalc'));
+const lookup = app.slice(app.indexOf('function matches('), app.indexOf('function renderTable('));
+const helpers = {};
+runInNewContext(calc + lookup + ';this.helpers={dateResult,matches};', helpers);
+const { dateResult, matches } = helpers.helpers;
+const baliMidnight = new Date('2026-12-20T16:00:00Z');
+assert.equal(dateResult('2026-12-20', 'end', baliMidnight)[0], 'dead');
+assert.match(dateResult('2026-12-21', 'end', baliMidnight)[1], /today/);
+assert.match(dateResult('2026-12-22', 'end', baliMidnight)[1], /1 day /);
+assert.match(dateResult('2026-12-22', 'issue', baliMidnight)[1], /Future/);
+assert.match(dateResult('2024-01-01', 'issue', baliMidnight)[1], /30 March 2024/);
+assert.match(dateResult('2025-02-29', 'end', baliMidnight)[1], /Check/);
+for (const q of ['0227r005', '0227r020', '0231b003']) {
+  assert.equal(HOSPITALS.filter(h => matches(h, { q })).length, 1);
+}

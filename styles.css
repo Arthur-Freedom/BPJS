@@ -5,17 +5,17 @@
   --sunk:       oklch(95.2% 0.011 92);
   --ink:        oklch(24% 0.018 168);
   --ink-soft:   oklch(45% 0.014 168);
-  --ink-faint:  oklch(53% 0.012 168);
+  --ink-faint:  oklch(46% 0.012 168);
   --rule:       oklch(89% 0.011 150);
   --rule-hard:  oklch(80% 0.015 150);
 
   --accent:     oklch(46% 0.095 172);
   --accent-lo:  oklch(93% 0.032 172);
-  --warn:       oklch(55% 0.115 68);
+  --warn:       oklch(47% 0.1 68);
   --warn-lo:    oklch(94% 0.042 78);
   --danger:     oklch(50% 0.155 27);
   --danger-lo:  oklch(94% 0.035 30);
-  --good:       oklch(47% 0.100 152);
+  --good:       oklch(44% 0.090 152);
   --good-lo:    oklch(94% 0.038 152);
 
   --serif: Constantia, Cambria, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -113,7 +113,7 @@ a:hover { text-decoration-thickness: .12em; }
 .shell { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
 
 .rail {
-  position: sticky; top: 0; align-self: start;
+  overflow-y: auto; position: sticky; top: 0; align-self: start;
   height: 100dvh;
   display: flex; flex-direction: column;
   gap: clamp(1.5rem, 4vh, 3rem);
@@ -168,10 +168,10 @@ a:hover { text-decoration-thickness: .12em; }
   :root:not([data-theme="light"]) .theme [data-when="light"] { display: none; }
 }
 
-main { padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem) 7rem; min-width: 0; }
+main { padding: clamp(2.4rem, 4.5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem) 7rem; min-width: 0; }
 
 /* ── lede ─────────────────────────────────────────────────── */
-.lede-block { max-width: var(--measure); margin-bottom: clamp(3.5rem, 9vw, 7rem); }
+.lede-block { max-width: var(--measure); margin-bottom: 1.6rem; }
 .kicker {
   margin: 0 0 1.4rem; font-size: .7rem; letter-spacing: .16em;
   text-transform: uppercase; color: var(--ink-faint);
@@ -191,7 +191,7 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
    Three terms the rest of the page leans on. Understated on purpose:
    it is a key, not a feature. */
 .glossary {
-  margin: 0 0 clamp(3rem, 8vw, 5.5rem);
+  margin: .8rem 0 0;
   display: grid; gap: .1rem;
   max-width: 72ch;
   border-top: 1px solid var(--rule);
@@ -343,7 +343,7 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
 }
 .calcout { display: block; }
 .calcout:empty { display: none; }
-.verdict { border-left: 3px solid var(--tone); padding: .2rem 0 .2rem 1.1rem; }
+.verdict { display: block; border-left: 3px solid var(--tone); padding: .2rem 0 .2rem 1.1rem; }
 .verdict[data-s="ok"]   { --tone: var(--good); }
 .verdict[data-s="soon"] { --tone: var(--warn); }
 .verdict[data-s="dead"] { --tone: var(--danger); }
@@ -485,7 +485,7 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
 @media (max-width: 60rem) {
   .shell { grid-template-columns: 1fr; }
   .rail {
-    position: static; height: auto;
+    position: static; height: auto; overflow: visible;
     flex-direction: row; flex-wrap: wrap; align-items: center;
     gap: 1rem 1.5rem; padding: 1.1rem 1.25rem;
     border-right: none; border-bottom: 1px solid var(--rule);
@@ -505,6 +505,79 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
   clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
 
+
+/* Hospital notices, sources and report */
+.rail-news { font-size: var(--step--1); font-weight: 600; }
+.front-news { margin: 1.65rem 0 0; display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0;
+  border-block: 1px solid var(--rule-hard); font-size: var(--step--1); font-weight: 600; }
+.front-news time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
+.front-news + .disclaim { padding: 0; border: 0; margin-top: 1rem; }
+.terms, .key, .calc-help { max-width: var(--measure); color: var(--ink-soft); font-size: var(--step--1); }
+.terms { margin-bottom: 2rem; }
+.key { margin: 1rem 0 1.5rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.network-note { max-width: 82ch; padding: 1.25rem 1.5rem; background: var(--accent-lo); font-size: var(--step--1); }
+.network-note h3 { font-size: var(--step-1); }
+.network-note p { margin: .7rem 0; }
+.network-note > a, .notice-link { font-weight: 600; }
+.notice-link { display: block; margin-top: .25rem; }
+.bp.historical { color: var(--ink-soft); }
+.htable .nt { color: var(--ink-soft); }
+.htable .nm { line-height: 1.35; display: block; }
+.htable th { white-space: normal; }
+.htable .pill { white-space: nowrap; text-decoration: underline; }
+.htable .unk { text-decoration: none; }
+.field { max-width: 100%; min-width: 0; }
+.calcout { flex-basis: 100%; }
+.report { max-width: 64rem; margin-inline: auto; padding-top: 1.6rem; }
+.report-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between;
+  padding-bottom: 1.3rem; border-bottom: 1px solid var(--rule-hard);
+  margin-bottom: clamp(2rem, 5vw, 4rem); font-weight: 600; font-size: var(--step--1); }
+.report .theme { margin: 0; }
+.report article > p, .report details { max-width: 68ch; }
+.report h1 { max-width: 22ch; text-wrap: balance; }
+.report h2 { font-size: var(--step-2); margin-top: 2.3rem; text-wrap: balance; }
+.report article > p:not(.kicker) { color: var(--ink-soft); }
+.report strong { color: var(--ink); }
+.report details { padding-block: .85rem; border-block: 1px solid var(--rule); }
+.report details p { color: var(--ink-soft); font-size: var(--step--1); }
+.report .network-note { margin: 1.8rem 0; }
+.comparison { border-collapse: collapse; font-size: var(--step--1); margin-top: 1.6rem; width: 100%; }
+.comparison th, .comparison td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule);
+  padding: 1rem .85rem 1rem 0; }
+.comparison tbody th { width: 27%; font-weight: 600; }
+.comparison td { color: var(--ink-soft); }
+.comparison td:first-of-type { width: 18%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.comparison thead { color: var(--accent); }
+.comparison small { display: block; font-size: .78rem; font-weight: 400; color: var(--ink-soft); }
+@media (max-width: 60rem) {
+  .rail { gap: .85rem 1rem; }
+  .rail-head span { letter-spacing: .025em; }
+}
+@media screen and (max-width: 46rem) {
+  .rail-news { order: 4; }
+  .front-news { flex-direction: column; gap: .25rem; }
+  .htable thead, .comparison thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .htable, .htable tbody, .comparison, .comparison tbody { display: block; }
+  .htable tr { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .htable td { display: block; border: 0; padding: 0; }
+  .htable td:first-child, .htable td:last-child { grid-column: 1 / -1; max-width: none; }
+  .htable .c { text-align: left; }
+  .htable td[data-label]:not(:first-child)::before {
+    content: attr(data-label); display: block; font-weight: 600; font-size: .73rem; color: var(--ink-soft);
+  }
+  .htable .nm { font-size: 1rem; }
+  .htable .notice-link { display: inline-block; }
+  .comparison tr { display: grid; grid-template-columns: 1fr auto; column-gap: .8rem;
+    padding: 1rem 0; border-block-start: 1px solid var(--rule); }
+  .comparison tbody th, .comparison td:first-of-type, .comparison td { display: block; width: auto; border: none; padding: 0; }
+  .comparison td:first-of-type { color: var(--accent); font-weight: 600; }
+  .comparison td:last-child { grid-column: 1 / -1; margin-top: .5rem; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .field.grow, .filters .field:last-child { grid-column: 1 / -1; }
+  .field input, .field select { font-size: 1rem; }
+  .network-note { padding: 1rem; }
+}
 /* ── print ────────────────────────────────────────────────────
    People print the action list to carry to the hospital. The dark
    theme is attribute-keyed and survives print, while backgrounds are
@@ -516,7 +589,7 @@ h1 { font-size: var(--step-3); max-width: 18ch; }
     --rule: #bbb; --rule-hard: #888;
     --accent: #005e52; --good: #1d5c30; --warn: #7a4a00; --danger: #8a1c12;
   }
-  .rail, .theme, .filters, .crumbs, .restart, .copy, .skip { display: none !important; }
+  .rail, .report-head, .theme, .filters, .crumbs, .restart, .copy, .skip { display: none !important; }
   .shell { grid-template-columns: 1fr; }
   main { padding: 0; }
   .tablewrap { overflow: visible; max-height: none; border: none; }

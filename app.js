@@ -1,4 +1,4 @@
-/* BPJS Referral Map — interaction layer.
+/* BPJS — interaction layer.
    Depends on data.js (HOSPITALS, NODES, MYTHS, TIMELINE, REGISTRY_META). */
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -82,7 +82,7 @@ function renderOutcome(node) {
   out.append(el('p', 'olede', node.lede));
 
   if (node.causes) {
-    out.append(el('h4', null, 'Why it happens'));
+    out.append(el('h4', null, 'What to check'));
     const dl = el('dl', 'causes');
     node.causes.forEach((c) => {
       const wrap = el('div');
@@ -185,66 +185,47 @@ function fromHash() {
 
 /* ── referral calculator ──────────────────────────────────── */
 
-const VALID_DAYS = 90;
+const ESTIMATE_DAYS = 90;
 const DAY_MS = 86400000;
-const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+const baliDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit',
+});
 
-function midnight(d) {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+// Treat dates as whole calendar days, including for visitors outside Indonesia.
+function dateResult(raw, basis, now = new Date()) {
+  const today = Object.fromEntries(baliDay.formatToParts(now).map(p => [p.type, p.value]));
+  const start = Date.UTC(+today.year, +today.month - 1, +today.day);
+  const date = Date.parse(raw + 'T00:00:00Z');
+  if (!Number.isFinite(date) || raw < '2000-01-01' || raw > '2100-12-31' ||
+      new Date(date).toISOString().slice(0, 10) !== raw) {
+    return ['soon', 'Check the date', 'Enter the full date shown on your referral.'];
+  }
+  if (basis === 'issue') {
+    if (date > start) return ['soon', 'Future issue date', 'Check the date on your record.'];
+    const day90 = date + (ESTIMATE_DAYS - 1) * DAY_MS;
+    return ['soon', 'Estimated day 90 · ' + fmt.format(day90),
+      'Confirm the actual end date with your clinic. Your follow-up plan and any long-term exception still matter.'];
+  }
+  const left = (date - start) / DAY_MS;
+  if (left < 0) return ['dead', 'Recorded end date passed',
+    'For a first visit, ask your FKTP for reassessment. For ongoing care, ask the treating hospital whether you need an extension.'];
+  return [left <= 14 ? 'soon' : 'ok',
+    left === 0 ? 'Recorded end date is today' : left + (left === 1 ? ' day' : ' days') + ' until the recorded end date',
+    'Check the appointment date and referral with the hospital. For follow-up, confirm your Surat Kontrol.'];
 }
 
 function runCalc() {
   const out = $('#calcout');
   const raw = $('#issued').value;
   if (!raw) { out.replaceChildren(); return; }
-
-  const [y, m, d] = raw.split('-').map(Number);
-
-  /* A two-digit year maps to 19xx via the legacy Date behaviour, which would
-     otherwise render a confident "expired 36435 days ago" verdict. */
-  if (!Number.isFinite(y) || y < 2000 || y > 2100) {
-    const bad = el('div', 'verdict');
-    bad.dataset.s = 'soon';
-    bad.append(el('strong', null, 'That date does not look right'));
-    bad.append(el('span', null, 'Enter the full four-digit year, and check it against Mobile JKN.'));
-    out.replaceChildren(bad);
-    return;
-  }
-
-  const issued = midnight(new Date(y, m - 1, d));
-  const today = midnight(new Date());
-
-  /* Calendar arithmetic, not fixed milliseconds: adding 89 * 86400000 to a local
-     midnight lands an hour early across a DST fall-back and prints the wrong day.
-     Day 1 is the issue date itself, so the last valid day is issued + 89. */
-  const expiry = midnight(new Date(y, m - 1, d + VALID_DAYS - 1));
-  const left = Math.round((expiry - today) / DAY_MS);
-  const expiryText = fmt.format(new Date(expiry));
-
-  let state, head, sub;
-  if (issued > today) {
-    state = 'soon';
-    head = 'Date is in the future';
-    sub = 'Check the issue date in Mobile JKN — a referral cannot be dated ahead.';
-  } else if (left < 0) {
-    state = 'dead';
-    head = `Expired ${Math.abs(left)} day${Math.abs(left) === 1 ? '' : 's'} ago`;
-    sub = `Ran out on ${expiryText}. Only your FKTP can issue a new referral. If you are in ongoing or post-op care, first ask the hospital's BPJS desk for a surat kontrol or resume medis and take that to the FKTP — and do not register as a self-pay patient in the meantime.`;
-  } else if (left <= 14) {
-    state = 'soon';
-    head = left === 0 ? 'Last usable day is today' : `${left} day${left === 1 ? '' : 's'} left`;
-    sub = `Last valid day is ${expiryText}. Renew now — restarting after expiry is far harder than renewing before it. Confirm the expiry in Mobile JKN, which is authoritative.`;
-  } else {
-    state = 'ok';
-    head = `${left} days left`;
-    sub = `Last valid day is ${expiryText}. This covers the first visit to that clinic; later visits need a Surat Kontrol issued at the previous one.`;
-  }
-
-  const v = el('div', 'verdict');
-  v.dataset.s = state;
-  v.append(el('strong', null, head));
-  v.append(el('span', null, sub));
-  out.replaceChildren(v);
+  const [state, head, sub] = dateResult(raw, $('#basis').value);
+  const verdict = el('span', 'verdict');
+  verdict.dataset.s = state;
+  verdict.append(el('strong', null, head), el('span', null, sub));
+  out.replaceChildren(verdict);
 }
 
 /* ── hospital table ───────────────────────────────────────── */
@@ -265,7 +246,7 @@ function matches(h, f) {
   if (f.cls && h.cls !== f.cls) return false;
   if (f.bp && h.bpjs !== f.bp) return false;
   if (!f.q) return true;
-  return `${h.name} ${h.alias || ''} ${h.area}`.toLowerCase().includes(f.q);
+  return `${h.name} ${h.alias || ''} ${h.area} ${h.registryCode || ''} ${h.sirsId || ''} ${h.extraCode || ''}`.toLowerCase().includes(f.q);
 }
 
 function renderTable() {
@@ -294,14 +275,25 @@ function renderTable() {
 
     const name = el('td');
     name.append(el('span', 'nm', h.name));
+    if (h.notice) {
+      const link = el('a', 'notice-link', h.notice.label);
+      link.href = h.notice.href;
+      name.append(link);
+    }
     if (h.alias) name.append(el('span', 'al', h.alias));
+    if (h.registryCode) name.append(el('span', 'al', h.registryCode));
     tr.append(name);
 
     tr.append(el('td', null, h.area));
 
     const c = el('td', 'c');
-    if (h.cls) c.append(el('span', `pill ${h.cls}`, h.cls));
-    else c.append(el('span', 'pill unk', '—'));
+    if (h.sirsId) {
+      const label = h.cls === 'D PRATAMA' ? 'D Pratama' : h.cls;
+      const profile = el('a', 'pill ' + h.cls[0], label);
+      profile.href = 'https://sirs.kemkes.go.id/fo/home/profile_rs/' + h.sirsId;
+      profile.setAttribute('aria-label', h.name + ' · Ministry profile, legacy class ' + label);
+      c.append(profile);
+    } else c.append(el('span', 'pill unk', '—'));
     tr.append(c);
 
     // Facility category is separate from legacy class and is not a routing guarantee.
@@ -312,8 +304,8 @@ function renderTable() {
 
     const meta = BPJS_LABEL[h.bpjs];
     const bp = el('td', 'c');
-    const chip = el('span', `bp ${h.bpjs}`);
-    chip.append(el('span', 'bpm', meta.mark));
+    const chip = el('span', `bp ${h.notice ? 'historical' : h.bpjs}`);
+    if (!h.notice) chip.append(el('span', 'bpm', meta.mark));
     chip.append(el('span', 'bpt', meta.text));
     chip.title = meta.title;
     bp.append(chip);
@@ -326,11 +318,13 @@ function renderTable() {
     note.append(document.createTextNode(h.note || '—'));
     tr.append(note);
 
+    const labels = ['Hospital', 'Regency', 'Class', 'Level', 'Snapshot', 'Notes'];
+    [...tr.cells].forEach((cell, i) => { cell.dataset.label = labels[i]; });
     tbody.append(tr);
   });
 
-  const partnered = rows.filter((h) => h.bpjs === 'yes').length;
-  setCount(`${rows.length} of ${HOSPITALS.length} hospitals · ${partnered} listed without an UGD flag · snapshot ${REGISTRY_META.checkedAt}`);
+  const listed = rows.filter((h) => h.bpjs === 'yes').length;
+  setCount(`${rows.length} of ${HOSPITALS.length} hospitals · ${listed} listed without an UGD flag · snapshot ${REGISTRY_META.checkedAt}`);
 }
 
 /* ── static sections ──────────────────────────────────────── */
@@ -343,7 +337,7 @@ function renderMyths() {
   const t = MYTHS.filter((m) => m.verdict).length;
   const f = MYTHS.length - t;
   $('#myth-count').textContent =
-    `${MYTHS.length} claims that circulate constantly in Bali. ${t} are true, ${f} are not.`;
+    `${MYTHS.length} claims checked · ${t} true · ${f} false`;
 
   MYTHS.forEach((m) => {
     const li = el('li');
@@ -372,25 +366,6 @@ function fillAreas() {
   const sel = $('#area');
   [...new Set(HOSPITALS.map((h) => h.area))].sort().forEach((a) => {
     sel.append(new Option(a, a));
-  });
-}
-
-/* ── theme ────────────────────────────────────────────────── */
-
-/* localStorage THROWS (not returns null) on an opaque origin or with site data
-   fully blocked. Unguarded, that would abort the boot sequence and leave the
-   reader a page of empty headings, since everything here is JS-rendered. */
-function initTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem('bpjs-theme'); } catch { /* storage blocked */ }
-  if (saved) document.documentElement.dataset.theme = saved;
-
-  $('#theme').addEventListener('click', () => {
-    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const current = document.documentElement.dataset.theme || (prefersDark ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('bpjs-theme', next); } catch { /* storage blocked */ }
   });
 }
 
@@ -441,8 +416,9 @@ if (typeof NODES === 'undefined' || typeof HOSPITALS === 'undefined') {
   throw new Error('data.js did not load');
 }
 
-/* Content first, theme last: a storage failure must never precede rendering. */
+
 go(fromHash() || 'start', { noFocus: true });
+if (fromHash()) $('#decide').scrollIntoView({ behavior: 'instant' });
 
 addEventListener('hashchange', () => {
   if (!isEngineHash()) return;
@@ -450,6 +426,7 @@ addEventListener('hashchange', () => {
   trail = [];
   if (id) {
     go(id, { silent: true });
+    $('#decide').scrollIntoView();
   } else {
     // '#/nope' — strip the bogus hash rather than leave the URL advertising it.
     history.replaceState(null, '', location.pathname + location.search);
@@ -461,8 +438,13 @@ renderTable();
 renderMyths();
 renderTimeline();
 initSpy();
-initTheme();
 
+
+$('#basis').addEventListener('change', () => {
+  $('#issued').value = '';
+  $('#date-label').textContent = $('#basis').value === 'issue' ? 'Referral issued on' : 'Referral ends on';
+  runCalc();
+});
 $('#issued').addEventListener('input', runCalc);
 ['#q', '#area', '#cls', '#bp'].forEach((s) => {
   $(s).addEventListener('input', renderTable);
