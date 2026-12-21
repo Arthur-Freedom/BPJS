@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 <script defer src="theme.js"></script>
 <script defer src="navigation.js"></script>
+<script defer src="ownership.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,8 +59,46 @@
       The president first forms a selection committee with two government members and five members of the public.
       It invites applications and public feedback, then submits twice as many candidates as there are seats.</p>
     <p>The House of Representatives (DPR) chooses the worker, employer and community representatives
-      on the supervisory board. The president selects the government representatives and formally appoints the board.
-      The DPR does not select the executive directors.</p>
+      on the supervisory board. The president selects the two government representatives.</p>
+    <figure class="oversight-figure seats" id="seats">
+      <figcaption>Who chose the 15 appointees?<span>BPJS Kesehatan · 2026–31 term</span></figcaption>
+      <p>Each mark is one seat. Open a row to see who was sworn in.</p>
+      <details class="seat-row">
+        <summary>
+          <span class="seat-group">Executive directors</span>
+          <span class="seat-picker">President selects <b>8</b></span>
+          <span class="seat-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </summary>
+        <ul>
+          <li>Prihati Pujowaskito · President director</li>
+            <li>Abdi Kurniawan Purba</li><li>Akmal Budi Yulianto</li><li>Bayu Teja Muliawan</li>
+            <li>Fatih Waluyo Wahid</li><li>Setiaji</li><li>Vetty Yulianty Permanasari</li><li>Sutopo Patria Jati</li>
+        </ul>
+      </details>
+      <details class="seat-row">
+        <summary>
+          <span class="seat-group">Government supervisors</span>
+          <span class="seat-picker">President selects <b>2</b></span>
+          <span class="seat-marks" aria-hidden="true"><i></i><i></i></span>
+        </summary>
+        <ul>
+          <li>Murti Utami</li><li>Rukijo</li>
+        </ul>
+      </details>
+      <details class="seat-row house">
+        <summary>
+          <span class="seat-group">Other supervisors</span>
+          <span class="seat-picker">DPR selects <b>5</b></span>
+          <span class="seat-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </summary>
+        <ul>
+          <li>Stevanus Adrianto Passat · Workers, board chair</li>
+            <li>Afif Johan · Workers</li><li>Paulus Agung · Employers</li><li>Sunarto · Employers</li>
+            <li>Lula Kamal · Community</li>
+        </ul>
+      </details>
+      <p class="seat-total">The president formally appoints all 15. The DPR chooses five of the seven supervisors.</p>
+    </figure>
     <p>President Prabowo Subianto appointed the 2026–31 leadership under
       Presidential Decree 17/P of 2026, effective 19 February 2026.
       Prihati Pujowaskito succeeded Ali Ghufron Mukti as president director.
@@ -87,30 +126,39 @@
       It can miss later personnel changes, indirect ownership, interests held through relatives,
       investments below reporting thresholds and links to other insurers.</p>
     <details class="filings" id="records">
-      <summary>See the 16 insurers, dates and largest named shareholders</summary>
+      <summary>Compare 16 insurers and their largest named shareholders</summary>
       <p>Select an insurer to open the disclosure used for its leadership list. Each comparison included all
         named direct shareholders, even when only the largest appears here. Some filings combine smaller
         investors into one category. IFG Life’s filing listed three directors pending regulatory review.</p>
+      <p>Each bar shows the largest named shareholder’s stake on a scale from 0 to 100%.
+        The dates vary. For Jasindo, the source gives share counts by class, so we leave its percentage blank.</p>
+      <label class="sort-holdings" hidden>Order by
+        <select id="holder-order">
+          <option value="date">Newest record first</option>
+          <option value="stake">Largest stake first</option>
+          <option value="name">Insurer name</option>
+        </select>
+      </label>
       <table class="comparison">
         <caption class="vh">Company disclosures and the largest direct holding in each record</caption>
         <thead><tr><th scope="col">Insurer</th><th scope="col">Record</th><th scope="col">Largest named holder</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://www.aia.co.id/content/dam/id-wise/id/pdf/about-aia/laporan-penting/report-financial/2026/November/Laporan%20Keuangan%20Konvensional%20November%202026.pdf.coredownload.inline.pdf">AIA Financial</a></th><td>Nov 2026</td><td>AIA International · about 95%</td></tr>
-          <tr><th scope="row"><a href="https://www.allianz.co.id/content/dam/onemarketing/azli/wwwallianzcoid/tentang-kami/finansial/laporan-keuangan-konven/laporan-keuangan-2026/november/laporan-keuangan-bulanan-november-2026-life-konvensional.pdf">Allianz Life Indonesia</a></th><td>Nov 2026</td><td>Allianz of Asia Pacific &amp; Africa GmbH · 99.76%</td></tr>
-          <tr><th scope="row"><a href="https://www.asuransiastra.com/wp-content/uploads/2026/12/Web-Report-Konve-November-2026.pdf">Asuransi Astra Buana</a></th><td>Nov 2026</td><td>Sedaya Multi Investama · 95.70%</td></tr>
-          <tr><th scope="row"><a href="https://www.manulife.co.id/content/dam/insurance/id/documents/laporan-keuangan/laporan-keuangan-bulanan-konvensional/2026/Laporan%20Keuangan%20Bulanan%20Konvensional%20November%202026.pdf">Manulife Indonesia</a></th><td>Nov 2026</td><td>Manulife Financial (Singapore) · 95% · <a href="https://www.manulife.co.id/id/tentang-kami/laporan-keuangan.html">Report index</a></td></tr>
-          <tr><th scope="row"><a href="https://www.sunlife.co.id/content/dam/sunlife/regional/indonesia/documents/2026/finance-%28ffs-financial-report-etc%29/laporan-keuangan-konvensional-november-2026.pdf">Sun Life Indonesia</a></th><td>Nov 2026</td><td>Sun Life Assurance Company of Canada · 95.86%</td></tr>
-          <tr><th scope="row"><a href="https://www.bcalife.co.id/storage/financials/laporan-keuangan-bca-life-oktober-2026-1794291429.pdf">BCA Life</a></th><td>Oct 2026</td><td>Bank Central Asia · 90%</td></tr>
-          <tr><th scope="row"><a href="https://www.bankmandiri.co.id/documents/38268824/0/KI%2BDivestasi%2BInhealth%2BEnglish%2Bv2.pdf/bf4a896b-4723-c56d-4bbe-66a4e1bbc093?t=1793261394888#page=5">IFG Life</a></th><td>Oct 2026</td><td>Bahana Pembinaan Usaha Indonesia · 99.999997%</td></tr>
-          <tr><th scope="row"><a href="https://www.nasionallife.co.id/file/lap_keu_oktober_2026.pdf">Nasional Life</a></th><td>Oct 2026</td><td>Nasional Investindo Perkasa · 99%</td></tr>
-          <tr><th scope="row"><a href="https://www.generali.co.id/storage/app/uploads/public/6ac/b9d/f96/6acb9df960da6148255171.pdf">Generali Indonesia</a></th><td>Sep 2026</td><td>Generali Asia · 98%</td></tr>
+          <tr><th scope="row"><a href="https://www.aia.co.id/content/dam/id-wise/id/pdf/about-aia/laporan-penting/report-financial/2026/November/Laporan%20Keuangan%20Konvensional%20November%202026.pdf.coredownload.inline.pdf">AIA Financial</a></th><td>Nov 2026</td><td>AIA International · about 95%<meter min="0" max="100" value="95" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.allianz.co.id/content/dam/onemarketing/azli/wwwallianzcoid/tentang-kami/finansial/laporan-keuangan-konven/laporan-keuangan-2026/november/laporan-keuangan-bulanan-november-2026-life-konvensional.pdf">Allianz Life Indonesia</a></th><td>Nov 2026</td><td>Allianz of Asia Pacific &amp; Africa GmbH · 99.76%<meter min="0" max="100" value="99.76" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.asuransiastra.com/wp-content/uploads/2026/12/Web-Report-Konve-November-2026.pdf">Asuransi Astra Buana</a></th><td>Nov 2026</td><td>Sedaya Multi Investama · 95.70%<meter min="0" max="100" value="95.70" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.manulife.co.id/content/dam/insurance/id/documents/laporan-keuangan/laporan-keuangan-bulanan-konvensional/2026/Laporan%20Keuangan%20Bulanan%20Konvensional%20November%202026.pdf">Manulife Indonesia</a></th><td>Nov 2026</td><td>Manulife Financial (Singapore) · 95% · <a href="https://www.manulife.co.id/id/tentang-kami/laporan-keuangan.html">Report index</a><meter min="0" max="100" value="95" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.sunlife.co.id/content/dam/sunlife/regional/indonesia/documents/2026/finance-%28ffs-financial-report-etc%29/laporan-keuangan-konvensional-november-2026.pdf">Sun Life Indonesia</a></th><td>Nov 2026</td><td>Sun Life Assurance Company of Canada · 95.86%<meter min="0" max="100" value="95.86" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.bcalife.co.id/storage/financials/laporan-keuangan-bca-life-oktober-2026-1794291429.pdf">BCA Life</a></th><td>Oct 2026</td><td>Bank Central Asia · 90%<meter min="0" max="100" value="90" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.bankmandiri.co.id/documents/38268824/0/KI%2BDivestasi%2BInhealth%2BEnglish%2Bv2.pdf/bf4a896b-4723-c56d-4bbe-66a4e1bbc093?t=1793261394888#page=5">IFG Life</a></th><td>Oct 2026</td><td>Bahana Pembinaan Usaha Indonesia · 99.999997%<meter min="0" max="100" value="99.999997" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.nasionallife.co.id/file/lap_keu_oktober_2026.pdf">Nasional Life</a></th><td>Oct 2026</td><td>Nasional Investindo Perkasa · 99%<meter min="0" max="100" value="99" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.generali.co.id/storage/app/uploads/public/6ac/b9d/f96/6acb9df960da6148255171.pdf">Generali Indonesia</a></th><td>Sep 2026</td><td>Generali Asia · 98%<meter min="0" max="100" value="98" aria-hidden="true"></meter></td></tr>
           <tr><th scope="row"><a href="https://jasindo.co.id/uploads/cms_laporan_tahunan/Laporan%20Publikasi%20Bulan%20Agustus%202026.pdf">Jasindo</a></th><td>Aug 2026</td><td>Bahana Pembinaan Usaha Indonesia · 424,999 B shares. The state holds one A share.</td></tr>
-          <tr><th scope="row"><a href="https://www.asuransibintang.com/file/hubungan-investor/laporan-keuangan/B.%20Laporan%20Keuangan/d.%20Bulanan%20Konven/2026/1786884653-Laporan%20Keuangan%20Konvensional%20Juli%202026.pdf">Asuransi Bintang</a></th><td>Jul 2026</td><td>Srihana Utama · 35.46%</td></tr>
-          <tr><th scope="row"><a href="https://www.prudential.co.id/content/dam/prudential-aem-lbu/plai/pdf/financial-statement/2026/financial-statement-monthly-report-pojk-juni-2026.pdf">Prudential Life Assurance</a></th><td>Jun 2026</td><td>Prudential Corporation Holdings · 94.62%</td></tr>
-          <tr><th scope="row"><a href="https://www.sequis.co.id/Laporan%20Keuangan/Sequis-Life/2026/Publikasi%20Website%20SQL%20Mei%202026-sent.pdf">Sequis Life</a></th><td>May 2026</td><td>PT Sequis · 68.34%</td></tr>
-          <tr><th scope="row"><a href="https://www.msiglife.co.id/public-file/webcorporate/webcorporate/rups/RINGKASAN%20RISALAH%20RAPAT%20UMUM%20PEMEGANG%20SAHAM%20TAHUNAN%20%26%20RAPAT%20UMUM%20PEMEGANG%20SAHAM%20LUAR%20BIASAPT%20MSIG%20LIFE%20INSURANCE%20INDONESIA%20TBK.pdf#page=6">MSIG Life</a></th><td>Apr 2026</td><td>Mitsui Sumitomo Insurance · 80% in the <a href="https://www.msiglife.co.id/public-file/webcorporate/webcorporate/Laporan%20Tahunan/Laporan%20Tahunan%20dan%20Keberlanjutan%202025.pdf">2025 report</a></td></tr>
-          <tr><th scope="row"><a href="https://cms-tpi.tugu.com/files/2026/04/Ringkasan-Risalah-RUPST-29-April-2026-1.pdf">Tugu</a></th><td>Apr 2026</td><td>Pertamina · 58.50% on the <a href="https://www.tugu.com/tentang-kami/pemegang-saham">shareholder page</a></td></tr>
-          <tr><th scope="row"><a href="https://www.inhealth.co.id/id/about">Inhealth</a></th><td>Profile</td><td>IFG Life · 80% at <a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=123">year-end 2025</a>. See the <a href="#inhealth">proposed change</a>.</td></tr>
+          <tr><th scope="row"><a href="https://www.asuransibintang.com/file/hubungan-investor/laporan-keuangan/B.%20Laporan%20Keuangan/d.%20Bulanan%20Konven/2026/1786884653-Laporan%20Keuangan%20Konvensional%20Juli%202026.pdf">Asuransi Bintang</a></th><td>Jul 2026</td><td>Srihana Utama · 35.46%<meter min="0" max="100" value="35.46" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.prudential.co.id/content/dam/prudential-aem-lbu/plai/pdf/financial-statement/2026/financial-statement-monthly-report-pojk-juni-2026.pdf">Prudential Life Assurance</a></th><td>Jun 2026</td><td>Prudential Corporation Holdings · 94.62%<meter min="0" max="100" value="94.62" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.sequis.co.id/Laporan%20Keuangan/Sequis-Life/2026/Publikasi%20Website%20SQL%20Mei%202026-sent.pdf">Sequis Life</a></th><td>May 2026</td><td>PT Sequis · 68.34%<meter min="0" max="100" value="68.34" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.msiglife.co.id/public-file/webcorporate/webcorporate/rups/RINGKASAN%20RISALAH%20RAPAT%20UMUM%20PEMEGANG%20SAHAM%20TAHUNAN%20%26%20RAPAT%20UMUM%20PEMEGANG%20SAHAM%20LUAR%20BIASAPT%20MSIG%20LIFE%20INSURANCE%20INDONESIA%20TBK.pdf#page=6">MSIG Life</a></th><td>Apr 2026</td><td>Mitsui Sumitomo Insurance · 80% in the <a href="https://www.msiglife.co.id/public-file/webcorporate/webcorporate/Laporan%20Tahunan/Laporan%20Tahunan%20dan%20Keberlanjutan%202025.pdf">2025 report</a><meter min="0" max="100" value="80" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://cms-tpi.tugu.com/files/2026/04/Ringkasan-Risalah-RUPST-29-April-2026-1.pdf">Tugu</a></th><td>Apr 2026</td><td>Pertamina · 58.50% on the <a href="https://www.tugu.com/tentang-kami/pemegang-saham">shareholder page</a><meter min="0" max="100" value="58.50" aria-hidden="true"></meter></td></tr>
+          <tr><th scope="row"><a href="https://www.inhealth.co.id/id/about">Inhealth</a></th><td>Profile</td><td>IFG Life · 80% at <a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=123">year-end 2025</a>. See the <a href="#inhealth">proposed change</a>.<meter min="0" max="100" value="80" aria-hidden="true"></meter></td></tr>
         </tbody>
       </table>
       <p>Some insurers restrict automated access. If a PDF fails to open, look for the named insurer’s
@@ -133,8 +181,24 @@
     </details>
 
     <h2 id="inhealth">Who owns Inhealth?</h2>
-    <p>BPJS Kesehatan once owned part of this insurer. Its stake ended in 2015.
-      The newer records describe a transaction between two other companies.</p>
+    <p>BPJS Kesehatan sold its last Inhealth shares in 2015. At the end of 2025, <strong>IFG Life owned 80%</strong>
+      and Bank Mandiri held the other 20%. A conditional agreement in 2026 could change that split.</p>
+    <figure id="ownership" class="oversight-figure" hidden>
+      <figcaption>How Inhealth changed hands<span>Share of the insurer held before and after each deal</span></figcaption>
+      <div class="plot-modes" role="group" aria-label="Inhealth transaction">
+        <button type="button" data-year="2015" aria-pressed="false">2015</button>
+        <button type="button" data-year="2022" aria-pressed="false">2022</button>
+        <button type="button" data-year="2024" aria-pressed="true">2024</button>
+        <button type="button" data-year="2026" aria-pressed="false">2026 proposal</button>
+      </div>
+      <div class="deal-head" aria-live="polite" aria-atomic="true"></div>
+      <div class="band-key" aria-hidden="true"><span class="flow-change">Changed owner</span><span>Same owner</span></div>
+      <div class="flow-captions" aria-hidden="true"><span>Before</span><span>After</span></div>
+      <div class="ownership-flow"></div>
+      <p class="flow-key">Each side totals 100% of Inhealth. Thicker bands represent larger stakes.</p>
+    </figure>
+    <details class="ownership-history" open>
+      <summary>Transaction dates, buyers and prices</summary>
     <ul class="case-list" role="list">
       <li><strong>2008–14 · From Askes to BPJS</strong>
         Inhealth’s history traces the company to PT Askes,
@@ -144,8 +208,12 @@
         Bank Mandiri bought 200,000 shares from BPJS Kesehatan.
         Its later financial statements put the price at Rp330 billion.
         The seller was the institution. These records show no personal sale by a BPJS official.</li>
-      <li><strong>26 June 2024 · IFG Life takes control</strong>
-        IFG’s group accounts describe the acquisition.
+      <li><strong>16 June 2022 · Jasindo sells its 10%</strong>
+        PT Bahana Pembinaan Usaha Indonesia (BPUI), also called Indonesia Financial Group (IFG),
+        bought Jasindo’s stake. BPUI is the parent company of IFG Life.</li>
+      <li><strong>11 and 26 June 2024 · IFG Life takes control</strong>
+        IFG Life bought BPUI’s 10% on 11 June. It then acquired 60% of Inhealth from Bank Mandiri
+        and 10% from Kimia Farma on 26 June. The agreed price for Bank Mandiri’s 60% stake was Rp1.71 trillion.
         Inhealth’s 2025 report still showed IFG Life at 80%
         and Bank Mandiri at 20% at year-end.</li>
       <li><strong>26 October 2026 · Conditional sale of the remaining 20%</strong>
@@ -154,6 +222,7 @@
         give IFG Life 100%. IFG Life also announced a planned merger.
         We found no confirmation that either step had closed by 21 December. BPJS was neither buyer nor seller.</li>
     </ul>
+    </details>
     <details>
       <summary>Why did the bank call it an affiliated transaction?</summary>
       <p>The October disclosure says both firms are ultimately
@@ -165,11 +234,15 @@
         disclosure. It gives no evidence of a personal stake held by a BPJS official.</p>
     </details>
     <details class="references">
-      <summary>Sources <span class="vh">for Who owns Inhealth? </span><span class="ref-count">9</span></summary>
+      <summary>Sources <span class="vh">for Who owns Inhealth? </span><span class="ref-count">13</span></summary>
       <ul role="list">
         <li><a href="https://www.inhealth.co.id/id/about">Inhealth · Company history</a></li>
         <li><a href="https://www.bankmandiri.co.id/documents/38265486/38265687/LF%2BIndo%2BJuni%2B2015.pdf/4987cbd2-2d9a-521a-d732-9d6f5415cc61#page=26">Bank Mandiri · Purchase from BPJS, p. 26</a></li>
         <li><a href="https://www.bankmandiri.co.id/documents/38265486/38265687/LF%2BIndo%2BSeptember%2B2020.pdf/de78253b-6186-2c78-b1ca-d5ad1d2c5d84#page=34">Bank Mandiri · Purchase price, p. 34</a></li>
+        <li><a href="https://www.inhealth.co.id/api/cms/preview/annual-report-2015-5b5ecef2cee69.pdf#page=19">Inhealth · Ownership after the 2015 acquisition, p. 19</a></li>
+        <li><a href="https://www.bankmandiri.co.id/documents/38265486/0/LF%2BIndo%2BSeptember%2B2022.pdf/ad93e9e4-f3d3-ff75-07c0-b723b606097a?t=1666859067154#page=41">Bank Mandiri · Transfer from Jasindo to BPUI, p. 41</a></li>
+        <li><a href="https://www.inhealth.co.id/api/cms/preview/sr-mandiri-inhealth-2023-662b73588d495.pdf#page=16">Inhealth · Shareholders at year-end 2023, p. 16</a></li>
+        <li><a href="https://www.bankmandiri.co.id/documents/38268824/314310119/KI%2BBahasa%2BUpload%2Bok.pdf/30500898-3afe-7405-0039-b45553982a65?t=1719466981924#page=4">Bank Mandiri · Sale of 60% to IFG Life in June 2024, p. 4</a></li>
         <li><a href="https://kip.ifg.id/storage/files/68db83c3cfa90.pdf#page=730">IFG · Group financial statements, PDF p. 730</a></li>
         <li><a href="https://www.inhealth.co.id/api/cms/preview/ar_inhealth_2025_compressed_2e8626f7.pdf#page=123">Inhealth · 2025 shareholders, p. 123</a></li>
         <li><a href="https://www.bankmandiri.co.id/documents/38268824/0/KI%2BDivestasi%2BInhealth%2BEnglish%2Bv2.pdf/bf4a896b-4723-c56d-4bbe-66a4e1bbc093?t=1793261394888#page=3">Bank Mandiri · Conditional transaction, pp. 3–6</a></li>
@@ -276,20 +349,36 @@
     <h3 id="recovery">Did BPJS go to court to get money back?</h3>
     <p>A BPJS official described a civil claim in Magelang. In Jember, hospitals returned money directly
       and through deductions from other bills. Prosecutors can continue a criminal investigation after repayment.</p>
-    <ul class="case-list" role="list">
-      <li><strong>Magelang · Civil recovery reported</strong>
-        In August 2024, BPJS regional official Mulyo Wibowo said BPJS
+    <ul class="case-list evidence-list" role="list">
+      <li>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M3 7h18M6 7l-4 8h8L6 7zm12 0-4 8h8l-4-8z"/></svg>
+            <span><b>Magelang</b><span>Civil action reported</span></span>
+            <span class="result">Outcome unverified</span>
+          </summary>
+          <p>In August 2024, BPJS regional official Mulyo Wibowo said BPJS
         was pursuing a civil claim against RS Padma Lalita after promised repayments
         failed to arrive. We could not verify a civil case number, a judgment or whether the claim is still pending.
         In November 2026, prosecutors separately named two hospital executives
         as suspects over alleged fictitious claims from 2017 to 2022. That announcement gives no civil outcome
-        and does not establish guilt.</li>
-      <li><strong>Jember · Rp7.6 billion returned</strong>
-        The local prosecutor and BPJS branch reported recovery from three hospitals.
+        and does not establish guilt.</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a8 8 0 1 1 0 5M5 4v6h6M13 8v8m-2-6h3a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3h3"/></svg>
+            <span><b>Jember</b><span>Repayment confirmed</span></span>
+            <span class="result">Rp7.6 billion returned</span>
+          </summary>
+          <p>The Jember prosecutor and BPJS branch in East Java reported recovery from three hospitals.
         Some money came back in cash. BPJS also deducted money from payments for hospital claims.
         On 8 December 2026, the chief prosecutor said the investigation
-        into suspected billing for care never provided was continuing. A state loss assessment was still pending.
-        We found no evidence that this repayment required a civil judgment.</li>
+        into suspected false billing for services from 2019 to 2025 was continuing. A state loss assessment was still pending.
+        We found no evidence that this repayment required a civil judgment.</p>
+        </details>
+      </li>
     </ul>
     <details class="references">
       <summary>Sources <span class="vh">for Did BPJS go to court to get money back? </span><span class="ref-count">5</span></summary>
@@ -303,23 +392,48 @@
     </details>
 
     <h3>What else has been documented?</h3>
-    <ul class="case-list" role="list">
-      <li><strong>Claims audit · Gresik, East Java</strong>
-        BPJS Gresik attributed its termination of RS Petrokimia Gresik’s
+    <p class="chart-source">These records cover different events. Questioned claims and confirmed repayments cannot be added together.</p>
+    <ul class="case-list evidence-list" role="list">
+      <li>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5zM14 3v5h5M8 12h8M8 16h5"/></svg>
+            <span><b>Gresik</b><span>Contract ended</span></span>
+            <span class="result">Claims audit</span>
+          </summary>
+          <p>BPJS Gresik in East Java attributed its termination of RS Petrokimia Gresik’s
         contract on 15 September 2026 to a finding of claims fraud. The report describes an administrative
-        decision. It does not establish a criminal conviction.</li>
-      <li><strong>Suspected billing for services never provided · Three hospitals</strong>
-        Indonesia’s Corruption Eradication Commission (KPK) described suspected fictitious claims over
+        decision. It does not establish a criminal conviction.</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM15 15l6 6M7 10h6"/></svg>
+            <span><b>KPK review</b><span>Suspected false bills</span></span>
+            <span class="result">About Rp34 billion questioned</span>
+          </summary>
+          <p>Indonesia’s Corruption Eradication Commission (KPK) described suspected fictitious claims over
         three to four years. At a July 2024 briefing, a KPK official described
         roughly Rp34 billion in questioned claims at one hospital in Central Java and two in North Sumatra.
         One of the cases may overlap with the Magelang reporting. The totals should not be added together. The KPK monitoring review, PDF pages 143 and 146
         recommended stronger checks and recovery of funds. These are findings from a review, without
-        a verdict in that document.</li>
-      <li><strong>Final conviction · Batu Bara, North Sumatra</strong>
-        North Sumatra prosecutors reported a final corruption
+        a verdict in that document.</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12M11 4l2-2 9 9-2 2zM9 6l9 9-2 2-9-9zM11 13l-8 7-1-2 7-7"/></svg>
+            <span><b>Batu Bara</b><span>Final conviction</span></span>
+            <span class="result">Misuse after payment</span>
+          </summary>
+          <p>North Sumatra prosecutors reported a final corruption
         conviction of a former district hospital director for misusing funds the hospital received from
         BPJS claims in 2014–15. They put the loss to the state at about Rp1 billion.
-        That case concerns how the hospital used the money after payment. It does not establish inflated billing.</li>
+        That case concerns how the hospital used the money after payment. It does not establish inflated billing.</p>
+        </details>
+      </li>
     </ul>
     <p>A pending claim by itself is insufficient evidence of fraud. A hospital may need to correct
       a code or supply medical records. <a href="siloam-bali.html#claims">How BPJS checks hospital bills →</a></p>

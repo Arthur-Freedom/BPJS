@@ -31,46 +31,44 @@
   function membershipChart(chart, table) {
     const rows = Array.from(table.tBodies[0].rows, row => {
       const { name, active, arrears, change } = row.dataset;
-      const values = [active, arrears, change].map(Number);
-      return { name, values, total: sum(values) };
+      const counts = [active, arrears, change].map(Number);
+      return { name, counts, total: sum(counts) };
     });
-    const largest = Math.max(...rows.map(row => row.total));
-    const note = chart.querySelector('.plot-note');
-    const area = chart.querySelector('.plot-area');
-    const overdue = rows.map(row => row.values[1]);
-    let selected = overdue.indexOf(Math.max(...overdue));
+    const activeTotal = sum(rows.map(row => row.counts[0]));
+    const enrolled = sum(rows.map(row => row.total));
+    chart.style.setProperty('--national-rate', percent(activeTotal, enrolled, 6));
+    chart.querySelector('.rate-reference').textContent =
+      'The line marks the national active rate of ' + percent(activeTotal, enrolled) + '.';
 
-    return mode => {
-      const inactive = mode === 'inactive';
-      const people = mode === 'people';
-      const label = people ? 'Enrolled · people' : inactive ? 'Overdue · % of inactive' : 'Active · % of group';
-      area.replaceChildren(element('p', 'plot-scale', label));
-      const buttons = rows.map(({ name, values, total }, index) => {
-        const [active, late, changed] = values;
-        const shown = inactive ? [0, late, changed] : values;
-        const value = people ? number(total) : inactive ? percent(late, late + changed, 2) : percent(active, total, 2);
-        const button = element('button', 'plot-row');
-        button.type = 'button';
-        button.append(pair(name, value, 'plot-label'), bar(shown, people ? largest : sum(shown)));
-        button.addEventListener('click', () => select(index));
-        area.append(button);
-        return button;
+    const list = chart.querySelector('.rate-list');
+    rows.sort((a, b) => b.counts[0] / b.total - a.counts[0] / a.total);
+    for (const { name, counts, total } of rows) {
+      const [active, late, changed] = counts;
+      const details = element('details', 'rate-row');
+      const summary = element('summary', '');
+      const title = element('span', 'rate-name', name);
+      const value = element('b', 'rate-value', percent(active, total));
+      value.append(element('span', 'vh', ' active'));
+      summary.append(title, bar([active], total), value);
+
+      const breakdown = element('div', 'rate-detail');
+      breakdown.append(element('strong', '', number(total) + ' members enrolled'));
+      const labels = ['Active coverage', 'Inactive due to overdue payments', 'Inactive after a status change'];
+      const stats = element('dl', 'rate-values');
+      counts.forEach((n, i) => {
+        stats.append(element('dt', '', labels[i]), element('dd', '', number(n) + ' (' + percent(n, total, 2) + ')'));
       });
-
-      function select(index) {
-        selected = index;
-        buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
-        const { name, values, total } = rows[index];
-        const [active, late, changed] = values;
-        const detail = inactive
-          ? number(late + changed) + ' inactive members'
-          : number(total) + ' enrolled, including ' + number(active) + ' active members';
-        note.replaceChildren(element('strong', '', name + ' · ' + detail));
-        note.append(pair('Inactive due to arrears', number(late), 'plot-line'));
-        note.append(pair('Inactive after status changes', number(changed), 'plot-line'));
+      breakdown.append(stats);
+      const inactive = late + changed;
+      if (inactive) {
+        const reason = late === 0
+          ? 'All ' + number(inactive) + ' inactive members in this group had a status change.'
+          : 'Of the ' + number(inactive) + ' inactive members, ' + percent(late, inactive) + ' had overdue payments.';
+        breakdown.append(element('p', '', reason));
       }
-      select(selected);
-    };
+      details.append(summary, breakdown);
+      list.append(details);
+    }
   }
 
   function revenueChart(chart, table) {
@@ -110,7 +108,13 @@
   for (const chart of document.querySelectorAll('.explorer')) {
     const panel = document.getElementById(chart.id + '-table');
     const table = panel.querySelector('table');
-    const render = chart.id === 'groups' ? membershipChart(chart, table) : revenueChart(chart, table);
+    if (chart.id === 'groups') {
+      membershipChart(chart, table);
+      panel.open = false;
+      chart.hidden = false;
+      continue;
+    }
+    const render = revenueChart(chart, table);
     const modes = [...chart.querySelectorAll('button[data-mode]')];
     function choose(mode) {
       modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
