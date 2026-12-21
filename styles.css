@@ -543,7 +543,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .report .back-home { border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1rem; }
 .report .case-list { padding: 0; list-style: none; max-width: 68ch; }
 .case-list li { border-block-start: 1px solid var(--rule); padding-block: 1rem; color: var(--ink-soft); }
-.case-list li strong { display: block; margin-bottom: .35rem; }
+.case-list li > strong:first-child { display: block; margin-bottom: .35rem; }
 .distribution { margin: 1.5rem 0; max-width: 41rem; break-inside: avoid; font-variant-numeric: tabular-nums; }
 .distribution figcaption { display: flex; justify-content: space-between; align-items: baseline;
   flex-wrap: wrap; gap: .25rem .8rem; font-weight: 650; }
@@ -576,6 +576,21 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .report details { padding-block: .85rem; border-block: 1px solid var(--rule); }
 .report details p { color: var(--ink-soft); font-size: var(--step--1); }
 .report .network-note { margin: 1.8rem 0; }
+.report .filings { max-width: 100%; }
+.report .filings p { max-width: 68ch; }
+.numbers { border-collapse: collapse; width: 100%; max-width: 43rem; margin-block: 1.5rem .75rem;
+  font-size: var(--step--1); font-variant-numeric: tabular-nums; break-inside: avoid; }
+.numbers caption { color: var(--ink-soft); text-align: left; padding-bottom: .5rem; font-weight: 600; }
+.numbers th, .numbers td { text-align: right; border-bottom: 1px solid var(--rule); padding: .75rem 0 .75rem .7rem; }
+.numbers th:first-child { text-align: left; padding-left: 0; }
+.numbers th { font-weight: 600; }
+.numbers td { white-space: nowrap; }
+.numbers thead { color: var(--accent); }
+@media (max-width: 25rem) {
+  .numbers { font-size: .75rem; }
+  .numbers th, .numbers td { padding-left: .4rem; }
+  .numbers th { overflow-wrap: anywhere; }
+}
 .comparison { border-collapse: collapse; font-size: var(--step--1); margin-top: 1.6rem; width: 100%; }
 .comparison th, .comparison td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule);
   padding: 1rem .85rem 1rem 0; }
